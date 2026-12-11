@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.05">
+    <path d="M0 126H1200M0 252H1200M0 378H1200M0 504H1200"/>
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630"/>
+  </g>
+  <circle cx="980" cy="140" r="220" fill="#FF5A1F" fill-opacity="0.16"/>
+  <circle cx="220" cy="540" r="180" fill="#FF5A1F" fill-opacity="0.12"/>
+  <circle cx="145" cy="126" r="24" stroke="#FF5A1F" stroke-width="6"/>
+  <circle cx="173" cy="126" r="24" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="224" y="135" fill="#A1A1A1" font-family="monospace" font-size="22" font-weight="700">BALYAMALKAN.MY.ID // 2026</text>
+  <text x="116" y="295" fill="#FFFFFF" font-family="sans-serif" font-size="112" font-weight="900">BALYA MALKAN</text>
+  <text x="116" y="388" fill="#FF5A1F" font-family="sans-serif" font-size="52" font-weight="900">WEB &amp; GAME DEVELOPER</text>
+  <text x="116" y="458" fill="#A1A1A1" font-family="monospace" font-size="24">XII PPLG 1 SMKN 1 PURWOKERTO • BASKETBALL SMECONE • PMR WIRA UNIT</text>
+</svg>

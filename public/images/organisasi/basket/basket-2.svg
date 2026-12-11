@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="720" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="55%" stop-color="#1A0E09"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0.78"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="820" fill="url(#g)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.07">
+    <path d="M0 205H720M0 410H720M0 615H720"/>
+    <path d="M180 0V820M360 0V820M540 0V820"/>
+  </g>
+  <rect x="24" y="24" width="672" height="772" rx="18" stroke="#FF5A1F" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="630" cy="90" r="24" stroke="#FF5A1F" stroke-width="3"/>
+  <circle cx="652" cy="90" r="24" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3"/>
+  <text x="360" y="396" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="36" font-weight="900">Ganti foto ini</text>
+  <text x="360" y="436" text-anchor="middle" fill="#FF5A1F" font-family="monospace" font-size="18" font-weight="700">BASKET // DOKUMENTASI 02</text>
+  <text x="360" y="466" text-anchor="middle" fill="#A1A1A1" font-family="monospace" font-size="14">Briefing Tim Lapangan</text>
+</svg>
