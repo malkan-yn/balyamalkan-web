@@ -14,7 +14,7 @@ export interface HeroFacet {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'instagram' | 'dicoding' | 'whatsapp';
+  id: 'github' | 'instagram' | 'dicoding' | 'whatsapp';
   label: string;
   handle: string;
   url: string;
@@ -43,6 +43,7 @@ export interface ProfileData {
   majorClass: string;
   chipLabel: string;
   location: string;
+  showProjects: boolean;
   heroRoleTitle: string;
   heroSummary: string;
   heroFacets: HeroFacet[];
@@ -55,18 +56,17 @@ export interface ProfileData {
   extraStats: ProfileStat[];
 }
 
-export type CertificateCategory = 'Web' | 'Mobile' | 'Backend' | 'Game' | 'Dasar';
-export type CertificateLevel = 'Dasar' | 'Pemula' | 'Menengah' | 'Mahir';
-
 export interface Certificate {
   id: string;
   title: string;
-  issuer: 'Dicoding Indonesia';
-  date: string;
-  level: CertificateLevel;
-  category: CertificateCategory;
+  issuer: string;
+  level?: string;
+  category: string;
+  issuedAt: string;
+  expiresAt?: string;
+  credentialId?: string;
   image: string;
-  url: string;
+  url?: string;
 }
 
 export type SkillGroup = 'Web' | 'Game' | 'Tools';

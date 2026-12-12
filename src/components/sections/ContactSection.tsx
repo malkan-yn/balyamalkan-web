@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Github,
   Instagram,
-  Linkedin,
   Mail,
   MessageCircle,
 } from 'lucide-react';
@@ -21,7 +20,6 @@ interface ContactSectionProps {
 
 const socialIcons: Record<SocialLink['id'], typeof Github> = {
   github: Github,
-  linkedin: Linkedin,
   instagram: Instagram,
   dicoding: Award,
   whatsapp: MessageCircle,

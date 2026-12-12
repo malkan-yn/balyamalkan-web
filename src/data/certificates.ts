@@ -1,79 +1,77 @@
 import type { Certificate } from '../types';
 
 /**
- * SUMBER DATA TUNGGAL SERTIFIKAT DICODING
- * --------------------------------------
- * Cukup edit/tambah array di bawah ini untuk memperbarui carousel, grid, filter, dan counter.
- * TODO: ganti seluruh placeholder dengan sertifikat Dicoding asli milik kamu.
+ * SUMBER DATA TUNGGAL SERTIFIKAT
+ * ------------------------------
+ * Diurutkan dari terbaru ke terlama (sertifikat tanpa tanggal diletakkan di akhir).
+ * Gambar sertifikat ditempatkan di public/images/certs/ (sertifikat-1.webp dst),
+ * atau menggunakan aset gambar yang sudah tersedia di public/images/.
  */
 export const certificates: Certificate[] = [
   {
-    id: 'cert-1',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Belajar Dasar Pemrograman Web (Placeholder)',
+    id: 'cert-dicoding-frontend',
+    title: 'Belajar Membuat Front-End Web untuk Pemula',
     issuer: 'Dicoding Indonesia',
-    // TODO: ganti tanggal terbit asli
-    date: 'Placeholder • 2025',
-    level: 'Dasar',
-    category: 'Web',
-    // TODO: ganti gambar sertifikat asli di public/images/certs/
-    image: '/images/certs/cert-web.svg',
-    // TODO: ganti link verifikasi resmi Dicoding kamu
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-01',
-  },
-  {
-    id: 'cert-2',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Belajar Dasar Pemrograman JavaScript (Placeholder)',
-    issuer: 'Dicoding Indonesia',
-    date: 'Placeholder • 2025',
-    level: 'Dasar',
-    category: 'Web',
-    image: '/images/certs/cert-js.svg',
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-02',
-  },
-  {
-    id: 'cert-3',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Belajar Membuat Front-End Web untuk Pemula (Placeholder)',
-    issuer: 'Dicoding Indonesia',
-    date: 'Placeholder • 2025',
     level: 'Pemula',
     category: 'Web',
-    image: '/images/certs/cert-frontend.svg',
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-03',
+    issuedAt: '27 September 2026',
+    expiresAt: '27 September 2029',
+    credentialId: 'ERZR72VVMZYV',
+    image: '/images/certs/sertifikat-1.webp',
+    url: 'https://www.dicoding.com/certificates/ERZR72VVMZYV',
   },
   {
-    id: 'cert-4',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Belajar Membuat Aplikasi Back-End untuk Pemula (Placeholder)',
+    id: 'cert-dicoding-js',
+    title: 'Belajar Dasar Pemrograman JavaScript',
     issuer: 'Dicoding Indonesia',
-    date: 'Placeholder • 2025',
-    level: 'Pemula',
-    category: 'Backend',
-    image: '/images/certs/cert-backend.svg',
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-04',
-  },
-  {
-    id: 'cert-5',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Memulai Pemrograman Mobile Dasar (Placeholder)',
-    issuer: 'Dicoding Indonesia',
-    date: 'Placeholder • 2025',
     level: 'Dasar',
-    category: 'Mobile',
-    image: '/images/certs/cert-mobile.svg',
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-05',
+    category: 'Web',
+    issuedAt: '27 September 2026',
+    expiresAt: '27 September 2029',
+    credentialId: '2VX3V5774PYQ',
+    image: '/images/certs/sertifikat-2.webp',
+    url: 'https://www.dicoding.com/certificates/2VX3V5774PYQ',
   },
   {
-    id: 'cert-6',
-    // TODO: ganti judul sertifikat Dicoding asli
-    title: 'Dasar Logika & Pengembangan Gim (Placeholder)',
+    id: 'cert-basket-ketua',
+    title: 'Sertifikat Ketua Ekstrakurikuler Basket (Basketball Smecone SMKN 1 Purwokerto, 2025/2026)',
+    issuer: 'SMK Negeri 1 Purwokerto',
+    category: 'Organisasi',
+    issuedAt: '07 September 2026',
+    credentialId: '400.3.8/0972-011/2026',
+    image: '/images/organisasi/basket/basket-sertifikat.jpg',
+  },
+  {
+    id: 'cert-dicoding-web',
+    title: 'Belajar Dasar Pemrograman Web',
     issuer: 'Dicoding Indonesia',
-    date: 'Placeholder • 2026',
-    level: 'Menengah',
-    category: 'Game',
-    image: '/images/certs/cert-game.svg',
-    url: 'https://www.dicoding.com/certificates/PLACEHOLDER-06',
+    level: 'Dasar',
+    category: 'Web',
+    issuedAt: '31 Agustus 2026',
+    expiresAt: '31 Agustus 2029',
+    credentialId: '81P2K8KYOXOY',
+    image: '/images/certs/sertifikat-3.webp',
+    url: 'https://www.dicoding.com/certificates/81P2K8KYOXOY',
+  },
+  {
+    id: 'cert-gdrive',
+    // TODO: isi judul, penerbit, tanggal, dan kategori asli sertifikat Google Drive
+    title: '[TODO: ISI JUDUL]',
+    issuer: '[TODO]',
+    category: '[TODO]',
+    issuedAt: '[TODO]',
+    image: '/images/certs/sertifikat-4.webp',
+    url: 'https://drive.google.com/file/d/1qubuoe3pbQkt2cE_C3rlMud8Dc0kiMPt/view',
+  },
+  {
+    id: 'cert-bakaran',
+    // TODO: isi judul, tanggal, dan kategori asli sertifikat Bakaran Project
+    title: '[TODO: ISI JUDUL]',
+    issuer: 'Bakaran Project',
+    category: '[TODO]',
+    issuedAt: '[TODO]',
+    credentialId: 'BP/CX/IS/005',
+    image: '/images/certs/sertifikat-5.webp',
+    url: 'https://certificate.bakaranproject.com?certification_code=BP/CX/IS/005',
   },
 ];

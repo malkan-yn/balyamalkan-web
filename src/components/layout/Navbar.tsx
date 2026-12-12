@@ -17,7 +17,7 @@ export function Navbar({ strings }: NavbarProps) {
     { href: '#about', label: strings.about },
     { href: '#skills', label: strings.skills },
     { href: '#certificates', label: strings.certificates },
-    { href: '#projects', label: strings.projects },
+    ...(profile.showProjects ? [{ href: '#projects', label: strings.projects }] : []),
     { href: '#organizations', label: strings.organizations },
     { href: '#gallery', label: strings.gallery },
   ];

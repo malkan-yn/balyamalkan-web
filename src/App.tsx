@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { translations } from './i18n/translations';
+import { profile } from './data/profile';
 import type { GalleryCategory, Locale } from './types';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useLenisGsap } from './hooks/useLenisGsap';
@@ -62,8 +63,11 @@ export function App() {
         <QuickIndexStrip />
         <AboutSection strings={t.about} />
         <SkillsSection strings={t.skills} />
-        <CertificatesSection strings={t.certificates} />
-        <ProjectsSection strings={t.projects} />
+        <CertificatesSection
+          strings={t.certificates}
+          lightboxStrings={t.gallery}
+        />
+        {profile.showProjects && <ProjectsSection strings={t.projects} />}
         <OrganizationsSection
           strings={t.organizations}
           onJumpToGallery={handleJumpToGallery}

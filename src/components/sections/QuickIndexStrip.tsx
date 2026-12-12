@@ -1,12 +1,23 @@
+import { profile } from '../../data/profile';
 import { StarSpark } from '../ui/RingsMark';
 
 const quickItems = [
   { href: '#about', code: '01', label: 'Tentang & Bio' },
   { href: '#skills', code: '02', label: 'Tech Stack' },
-  { href: '#certificates', code: '03', label: 'Sertifikat Dicoding' },
-  { href: '#projects', code: '04', label: 'Pameran Game & Proyek' },
-  { href: '#organizations', code: '05', label: 'GENAKSI • PMR • Basket' },
-  { href: '#gallery', code: '06', label: 'Galeri & Sindoro 3.153 MDPL' },
+  { href: '#certificates', code: '03', label: 'Sertifikat' },
+  ...(profile.showProjects
+    ? [{ href: '#projects', code: '04', label: 'Pameran Game & Proyek' }]
+    : []),
+  {
+    href: '#organizations',
+    code: profile.showProjects ? '05' : '04',
+    label: 'GENAKSI • PMR • Basket',
+  },
+  {
+    href: '#gallery',
+    code: profile.showProjects ? '06' : '05',
+    label: 'Galeri & Sindoro 3.153 MDPL',
+  },
 ];
 
 export function QuickIndexStrip() {

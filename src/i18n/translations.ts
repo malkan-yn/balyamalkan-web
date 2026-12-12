@@ -141,7 +141,7 @@ export const translations: Record<Locale, UIStrings> = {
     about: {
       eyebrow: '01 // TENTANG SAYA',
       title: 'Mengenal Balya Malkan Lebih Dekat',
-      certsLabel: 'Sertifikat Dicoding',
+      certsLabel: 'Sertifikat',
       projectsLabel: 'Proyek Karya',
     },
     skills: {
@@ -150,14 +150,14 @@ export const translations: Record<Locale, UIStrings> = {
       subtitle: 'Klik kategori untuk menyaring keahlian dan arahkan kursor untuk melihat detail peran tiap teknologi.',
     },
     certificates: {
-      eyebrow: '03 // SERTIFIKAT DICODING',
-      title: 'Validasi Pembelajaran',
+      eyebrow: '03 // SERTIFIKAT',
+      title: 'Sertifikat & Pencapaian',
       subtitle: 'Geser carousel otomatis, arahkan kursor untuk menjeda, atau pindah ke tampilan grid untuk menyaring kategori.',
       modeCarousel: 'Carousel',
       modeGrid: 'Grid',
       allFilter: 'Semua',
       dragHint: 'DRAG / HOVER UNTUK JEDA',
-      openTab: 'Buka Sertifikat',
+      openTab: 'Verifikasi',
       visitProfile: 'Profil Dicoding',
     },
     projects: {
@@ -255,7 +255,7 @@ export const translations: Record<Locale, UIStrings> = {
     about: {
       eyebrow: '01 // ABOUT ME',
       title: 'Getting to Know Balya Malkan',
-      certsLabel: 'Dicoding Certificates',
+      certsLabel: 'Certificates',
       projectsLabel: 'Portfolio Projects',
     },
     skills: {
@@ -264,14 +264,14 @@ export const translations: Record<Locale, UIStrings> = {
       subtitle: 'Filter by category and hover any card to explore.',
     },
     certificates: {
-      eyebrow: '03 // DICODING CERTIFICATES',
-      title: 'Verified Learning',
+      eyebrow: '03 // CERTIFICATES',
+      title: 'Certificates & Credentials',
       subtitle: 'Drag the auto-scrolling carousel, hover to pause, or switch to grid view.',
       modeCarousel: 'Carousel',
       modeGrid: 'Grid',
       allFilter: 'All',
       dragHint: 'DRAG / HOVER TO PAUSE',
-      openTab: 'Open Certificate',
+      openTab: 'Verify',
       visitProfile: 'Dicoding Profile',
     },
     projects: {

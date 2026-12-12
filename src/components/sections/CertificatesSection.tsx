@@ -5,99 +5,169 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Expand,
   ExternalLink,
   LayoutGrid,
   Play,
 } from 'lucide-react';
 import { certificates } from '../../data/certificates';
 import { profile } from '../../data/profile';
-import type { Certificate } from '../../types';
+import type { Certificate, GalleryItem } from '../../types';
 import type { UIStrings } from '../../i18n/translations';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { GalleryLightbox } from '../ui/GalleryLightbox';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TiltCard } from '../ui/TiltCard';
 
 interface CertificatesSectionProps {
   strings: UIStrings['certificates'];
+  lightboxStrings: UIStrings['gallery'];
 }
 
 function CertificateCard({
   cert,
-  openLabel,
   onGuardClick,
+  onOpenLightbox,
 }: {
   cert: Certificate;
-  openLabel: string;
-  onGuardClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  onGuardClick?: () => boolean;
+  onOpenLightbox: (cert: Certificate) => void;
 }) {
-  return (
-    <a
-      href={cert.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={onGuardClick}
-      draggable={false}
-      data-cursor="view"
-      className="group block h-full focus:outline-none"
-      aria-label={`${cert.title} — ${cert.issuer} (${openLabel})`}
+  const [imgError, setImgError] = useState(false);
+  const hasUrl = Boolean(cert.url);
+
+  const cardInner = (
+    <TiltCard
+      cursorMode="view"
+      className="h-full rounded-3xl border border-white/12 bg-[#111111] p-4 flex flex-col justify-between transition-colors duration-300 group-hover:border-[#FF5A1F]"
     >
-      <TiltCard
-        cursorMode="view"
-        className="h-full rounded-3xl border border-white/12 bg-[#111111] p-4 flex flex-col justify-between transition-colors duration-300 group-hover:border-[#FF5A1F]"
-      >
-        <div>
-          <div className="relative overflow-hidden rounded-2xl aspect-[16/10] mb-4 border border-white/10 bg-[#161616]">
+      <div>
+        <div className="relative overflow-hidden rounded-2xl aspect-[16/10] mb-4 border border-white/10 bg-[#161616]">
+          {!cert.image || imgError ? (
+            <div className="h-full w-full bg-gradient-to-br from-[#0A0A0A] via-[#1A0E09] to-[#FF5A1F]/35 p-4 flex flex-col justify-between text-left">
+              <div className="flex items-center justify-between gap-2 pt-7">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#FF5A1F]">
+                  {cert.issuer}
+                </span>
+                {cert.credentialId && (
+                  <span className="font-mono text-[10px] text-[#A1A1A1] truncate max-w-[110px]">
+                    {cert.credentialId}
+                  </span>
+                )}
+              </div>
+              <p className="text-sm font-bold text-white leading-snug line-clamp-2">
+                {cert.title}
+              </p>
+              <span className="font-mono text-[10px] text-[#A1A1A1]">
+                {cert.issuedAt}
+              </span>
+            </div>
+          ) : (
             <img
               src={cert.image}
               alt={`Sertifikat ${cert.title} dari ${cert.issuer}`}
               loading="lazy"
               decoding="async"
               draggable={false}
+              onError={() => setImgError(true)}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute top-3 left-3">
-              <span className="rounded-full bg-[#0A0A0A]/85 border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
-                {cert.category}
-              </span>
-            </div>
+          )}
+
+          <div className="absolute top-3 left-3">
+            <span className="rounded-full bg-[#0A0A0A]/85 border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+              {cert.category}
+            </span>
+          </div>
+
+          {cert.level && (
             <div className="absolute top-3 right-3">
               <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A]">
                 {cert.level}
               </span>
             </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
-            <Award className="h-3.5 w-3.5 shrink-0" />
-            <span>{cert.issuer}</span>
-          </div>
-
-          <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#FF5A1F] transition-colors">
-            {cert.title}
-          </h3>
+          )}
         </div>
 
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs text-[#A1A1A1]">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#FF5A1F]" />
-            {cert.date}
-          </span>
-          <span className="inline-flex items-center gap-1 text-white group-hover:text-[#FF5A1F] transition-colors">
-            <span className="hidden sm:inline">{openLabel}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </span>
+        <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
+          <Award className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">{cert.issuer}</span>
         </div>
-      </TiltCard>
-    </a>
+
+        <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#FF5A1F] transition-colors">
+          {cert.title}
+        </h3>
+      </div>
+
+      <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs text-[#A1A1A1]">
+        <span className="inline-flex items-center gap-1.5 truncate">
+          <Calendar className="h-3.5 w-3.5 text-[#FF5A1F] shrink-0" />
+          <span className="truncate">{cert.issuedAt}</span>
+        </span>
+
+        {hasUrl ? (
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/40 bg-[#FF5A1F]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF5A1F] shrink-0">
+            <span>Verifikasi</span>
+            <ExternalLink className="h-3 w-3" />
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#161616] px-2.5 py-0.5 text-[11px] font-semibold text-white shrink-0 group-hover:border-[#FF5A1F] group-hover:text-[#FF5A1F]">
+            <span>Lihat</span>
+            <Expand className="h-3 w-3" />
+          </span>
+        )}
+      </div>
+    </TiltCard>
+  );
+
+  if (hasUrl) {
+    return (
+      <a
+        href={cert.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+          if (onGuardClick && onGuardClick()) {
+            e.preventDefault();
+          }
+        }}
+        draggable={false}
+        data-cursor="view"
+        className="group block h-full focus:outline-none"
+        aria-label={`Verifikasi sertifikat ${cert.title} dari ${cert.issuer} di tab baru`}
+      >
+        {cardInner}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (onGuardClick && onGuardClick()) return;
+        onOpenLightbox(cert);
+      }}
+      draggable={false}
+      data-cursor="view"
+      className="group block h-full w-full text-left focus:outline-none"
+      aria-label={`Lihat foto sertifikat ${cert.title} dari ${cert.issuer}`}
+    >
+      {cardInner}
+    </button>
   );
 }
 
-export function CertificatesSection({ strings }: CertificatesSectionProps) {
+export function CertificatesSection({
+  strings,
+  lightboxStrings,
+}: CertificatesSectionProps) {
   const reducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [lightboxCertIndex, setLightboxCertIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const dragState = useRef({
@@ -108,7 +178,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
   });
 
   const categories = useMemo(
-    () => Array.from(new Set(certificates.map((c) => c.category))),
+    () => Array.from(new Set(certificates.map((c) => c.category).filter(Boolean))),
     []
   );
 
@@ -121,6 +191,23 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
     if (filteredCertificates.length === 0) return [];
     return [...filteredCertificates, ...filteredCertificates];
   }, [filteredCertificates]);
+
+  // Item sertifikat tanpa url eksternal yang bisa dibuka via lightbox
+  const lightboxItems: GalleryItem[] = useMemo(
+    () =>
+      certificates
+        .filter((c) => !c.url)
+        .map((c) => ({
+          id: c.id,
+          org: 'basket',
+          label: c.category,
+          src: c.image,
+          caption: `${c.title} — ${c.issuer}`,
+          date: c.credentialId ? `${c.issuedAt} • No. ${c.credentialId}` : c.issuedAt,
+          featured: true,
+        })),
+    []
+  );
 
   useEffect(() => {
     if (viewMode !== 'marquee' || reducedMotion || isPaused || isDragging) return;
@@ -179,9 +266,12 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
     }, 60);
   };
 
-  const handleGuardClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (dragState.current.moved) {
-      e.preventDefault();
+  const wasDragged = () => dragState.current.moved;
+
+  const handleOpenLightbox = (cert: Certificate) => {
+    const idx = lightboxItems.findIndex((item) => item.id === cert.id);
+    if (idx >= 0) {
+      setLightboxCertIndex(idx);
     }
   };
 
@@ -332,8 +422,8 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               <div key={`${cert.id}-${index}`} className="w-[290px] sm:w-[340px] shrink-0">
                 <CertificateCard
                   cert={cert}
-                  openLabel={strings.openTab}
-                  onGuardClick={handleGuardClick}
+                  onGuardClick={wasDragged}
+                  onOpenLightbox={handleOpenLightbox}
                 />
               </div>
             ))}
@@ -348,12 +438,24 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
               >
-                <CertificateCard cert={cert} openLabel={strings.openTab} />
+                <CertificateCard
+                  cert={cert}
+                  onOpenLightbox={handleOpenLightbox}
+                />
               </motion.div>
             ))}
           </div>
         )}
       </div>
+
+      {/* Lightbox fullscreen untuk sertifikat tanpa URL eksternal */}
+      <GalleryLightbox
+        items={lightboxItems}
+        activeIndex={lightboxCertIndex}
+        onClose={() => setLightboxCertIndex(null)}
+        onChangeIndex={setLightboxCertIndex}
+        strings={lightboxStrings}
+      />
     </section>
   );
 }

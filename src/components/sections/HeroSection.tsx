@@ -149,7 +149,10 @@ export function HeroSection({ strings }: HeroSectionProps) {
           </div>
 
           <div className="lg:col-span-5 flex flex-wrap items-center justify-center lg:justify-end gap-3.5">
-            <MagneticButton href="#projects" variant="orange">
+            <MagneticButton
+              href={profile.showProjects ? '#projects' : '#certificates'}
+              variant="orange"
+            >
               {strings.ctaPortfolio}
             </MagneticButton>
             <MagneticButton href="#contact" variant="outline">

@@ -20,7 +20,9 @@ export function AboutSection({ strings }: AboutSectionProps) {
 
   const stats = [
     { id: 'certs', label: strings.certsLabel, value: certificates.length, suffix: '' },
-    { id: 'projects', label: strings.projectsLabel, value: projects.length, suffix: '' },
+    ...(profile.showProjects
+      ? [{ id: 'projects', label: strings.projectsLabel, value: projects.length, suffix: '' }]
+      : []),
     ...profile.extraStats,
   ];
 
@@ -134,7 +136,11 @@ export function AboutSection({ strings }: AboutSectionProps) {
             </div>
 
             {/* Minimalist Stat Tiles */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div
+              className={`grid grid-cols-2 ${
+                stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'
+              } gap-3.5`}
+            >
               {stats.map((stat) => (
                 <div
                   key={stat.id}

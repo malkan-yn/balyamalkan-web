@@ -8,6 +8,8 @@ export const profile: ProfileData = {
   majorClass: 'XII PPLG 1 (Pengembangan Perangkat Lunak dan Gim)',
   chipLabel: 'XII PPLG 1 • SMK Negeri 1 Purwokerto',
   location: 'Purwokerto, Jawa Tengah, Indonesia',
+  // Ubah ke `true` saat data proyek asli sudah siap ditampilkan
+  showProjects: false,
   heroRoleTitle: 'Software & Game Developer',
   heroSummary:
     'Calon Software & Game Developer dari XII PPLG 1 SMKN 1 Purwokerto — berpengalaman sebagai programmer pameran gim sekolah, aktif di forum ketua ekskul GENAKSI, PMR Wira Unit, Basket Smecone, dan pendakian gunung.',
@@ -68,45 +70,32 @@ export const profile: ProfileData = {
       highlightTag: 'Puncak Sindoro 3.153 MDPL',
     },
   ],
-  // TODO: ganti dengan email aktif kamu
-  email: 'hello@balyamalkan.my.id',
-  // TODO: ganti dengan link profil Dicoding asli kamu
-  dicodingProfileUrl: 'https://www.dicoding.com/users/balyamalkan',
+  email: 'balyamalkan857@gmail.com',
+  dicodingProfileUrl: 'https://www.dicoding.com/users/5952513',
   socials: [
     {
       id: 'github',
       label: 'GitHub',
-      // TODO: ganti dengan username & link GitHub asli kamu
-      handle: '@balyamalkan',
-      url: 'https://github.com/balyamalkan',
-    },
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      // TODO: ganti dengan profil LinkedIn asli kamu
-      handle: 'in/balyamalkan',
-      url: 'https://www.linkedin.com/in/balyamalkan',
+      handle: '@malkan-yn',
+      url: 'https://github.com/malkan-yn',
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      // TODO: ganti dengan handle Instagram asli kamu
-      handle: '@balyamalkan',
-      url: 'https://www.instagram.com/balyamalkan',
+      handle: '@mlkn_yn',
+      url: 'https://www.instagram.com/mlkn_yn',
     },
     {
       id: 'dicoding',
       label: 'Dicoding',
-      // TODO: ganti dengan profil Dicoding asli kamu
-      handle: 'dicoding/balyamalkan',
-      url: 'https://www.dicoding.com/users/balyamalkan',
+      handle: 'users/5952513',
+      url: 'https://www.dicoding.com/users/5952513',
     },
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      // TODO: ganti dengan nomor WhatsApp aktif kamu (wa.me/628...)
-      handle: '+62 8xx-xxxx-xxxx',
-      url: 'https://wa.me/6281234567890',
+      handle: '+62 823-2315-9561',
+      url: 'https://wa.me/6282323159561?text=Halo%20Balya%2C%20saya%20melihat%20website%20portofolio%20kamu...',
     },
   ],
   extraStats: [
