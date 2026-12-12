@@ -88,6 +88,7 @@ export function HeroSection({ strings }: HeroSectionProps) {
           {/* z-10: Giant Editorial Typography BEHIND the cutout photo */}
           <div className="relative z-10 w-full text-center select-none pointer-events-none mt-2 sm:mt-0">
             <h1 className="font-editorial text-[12.5vw] sm:text-[9.5vw] lg:text-[7.6rem] leading-[0.88] tracking-[-0.03em] uppercase">
+              <span className="sr-only">Balya Malkan - </span>
               <span className="block text-white">
                 <SplitText text="SOFTWARE" immediate />
               </span>
