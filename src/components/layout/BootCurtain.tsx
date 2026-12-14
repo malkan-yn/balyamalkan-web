@@ -192,7 +192,7 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
 
           {/* Bottom Signature */}
           <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1A1]">
-            <span>XII PPLG 1 // SMKN 1 PURWOKERTO</span>
+            <span>XII PPLG 1 &middot; SMKN 1 PURWOKERTO</span>
             <span className="hidden sm:inline text-[#FF5A1F]">BALYAMALKAN.MY.ID</span>
           </div>
         </motion.div>

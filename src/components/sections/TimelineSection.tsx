@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { timelineAchievements } from '../../data/testimonials';
 import type { UIStrings } from '../../i18n/translations';
 import { SectionHeader } from '../ui/SectionHeader';
-import { StarSpark } from '../ui/RingsMark';
 
 interface TimelineSectionProps {
   strings: UIStrings['timeline'];
@@ -83,8 +82,7 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FF5A1F]">
-                      <StarSpark size={10} />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
                       {item.type}
                     </span>
                     <span className="font-mono text-[11px] text-white/35">
@@ -100,8 +98,8 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-[#A1A1A1] uppercase tracking-widest">
-                  <span>BALYA MALKAN // {item.year}</span>
+                <div className="relative z-10 mt-6 pt-3 border-t border-white/10 flex items-center justify-between font-sans text-xs font-semibold text-[#A1A1A1] tracking-wide">
+                  <span>Balya Malkan &middot; {item.year}</span>
                 </div>
               </motion.article>
             </div>

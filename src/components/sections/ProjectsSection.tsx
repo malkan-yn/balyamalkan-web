@@ -101,8 +101,8 @@ export function ProjectsSection({ strings }: ProjectsSectionProps) {
                     </div>
                   </div>
 
-                  <div className="font-mono text-xs text-[#FF5A1F] mb-1">
-                    PROYEK // {project.indexLabel}
+                  <div className="font-sans text-xs font-bold uppercase tracking-wider text-[#FF5A1F] mb-1">
+                    PROYEK &middot; {project.indexLabel}
                   </div>
                   <h3 className="font-editorial text-xl sm:text-2xl text-white mb-2.5 group-hover:text-[#FF5A1F] transition-colors">
                     {project.title}

@@ -3,19 +3,19 @@ import type { Certificate } from '../types';
 /**
  * SUMBER DATA TUNGGAL SERTIFIKAT
  * ------------------------------
- * Diurutkan dari terbaru ke terlama.
+ * Urutan: CodeXcelleration, Sertifikat Industri, Skillva, Dicoding 1-3, Ketua Basket.
  */
 export const certificates: Certificate[] = [
   {
-    id: 'cert-skillva-sdlc',
-    title: 'Software Development Life Cycle',
-    issuer: 'Skillva',
-    level: 'Tersertifikasi',
+    id: 'cert-bakaran',
+    title: 'CodeXcelleration — The IT Software Training Program',
+    issuer: 'Bakaran Project',
+    level: 'Level Init',
     category: 'Software',
-    issuedAt: '14 Desember 2026',
-    credentialId: 'SKV-635BEB42C193',
-    image: '/images/certs/sertifikat-6.jpg',
-    url: 'https://skillva.my.id/certificates/SKV-635BEB42C193',
+    issuedAt: '07 Februari 2026',
+    credentialId: 'BP/CX/IS/005',
+    image: '/images/certs/sertifikat-5.jpg',
+    url: 'https://certificate.bakaranproject.com?certification_code=BP/CX/IS/005',
   },
   {
     id: 'cert-dicoding-industri',
@@ -28,6 +28,17 @@ export const certificates: Certificate[] = [
     credentialId: 'DCD-SMK/2026/X/036',
     image: '/images/certs/sertifikat-4.jpg',
     url: 'https://drive.google.com/file/d/1qubuoe3pbQkt2cE_C3rlMud8Dc0kiMPt/view',
+  },
+  {
+    id: 'cert-skillva-sdlc',
+    title: 'Software Development Life Cycle',
+    issuer: 'Skillva',
+    level: 'Tersertifikasi',
+    category: 'Software',
+    issuedAt: '14 Desember 2026',
+    credentialId: 'SKV-635BEB42C193',
+    image: '/images/certs/sertifikat-6.jpg',
+    url: 'https://skillva.my.id/certificates/SKV-635BEB42C193',
   },
   {
     id: 'cert-dicoding-frontend',
@@ -54,15 +65,6 @@ export const certificates: Certificate[] = [
     url: 'https://www.dicoding.com/certificates/2VX3V5774PYQ',
   },
   {
-    id: 'cert-basket-ketua',
-    title: 'Sertifikat Ketua Ekstrakurikuler Basket (Basketball Smecone SMKN 1 Purwokerto, 2025/2026)',
-    issuer: 'SMK Negeri 1 Purwokerto',
-    category: 'Organisasi',
-    issuedAt: '07 September 2026',
-    credentialId: '400.3.8/0972-011/2026',
-    image: '/images/organisasi/basket/basket-sertifikat.jpg',
-  },
-  {
     id: 'cert-dicoding-web',
     title: 'Pemrograman Web',
     issuer: 'Dicoding Indonesia',
@@ -75,14 +77,12 @@ export const certificates: Certificate[] = [
     url: 'https://www.dicoding.com/certificates/81P2K8KYOXOY',
   },
   {
-    id: 'cert-bakaran',
-    title: 'CodeXcelleration — The IT Software Training Program',
-    issuer: 'Bakaran Project',
-    level: 'Level Init',
-    category: 'Software',
-    issuedAt: '07 Februari 2026',
-    credentialId: 'BP/CX/IS/005',
-    image: '/images/certs/sertifikat-5.jpg',
-    url: 'https://certificate.bakaranproject.com?certification_code=BP/CX/IS/005',
+    id: 'cert-basket-ketua',
+    title: 'Sertifikat Ketua Ekstrakurikuler Basket (Basketball Smecone SMKN 1 Purwokerto, 2025/2026)',
+    issuer: 'SMK Negeri 1 Purwokerto',
+    category: 'Organisasi',
+    issuedAt: '07 September 2026',
+    credentialId: '400.3.8/0972-011/2026',
+    image: '/images/organisasi/basket/basket-sertifikat.jpg',
   },
 ];

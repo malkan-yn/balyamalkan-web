@@ -15,7 +15,6 @@ import { profile } from '../../data/profile';
 import type { SocialLink } from '../../types';
 import type { UIStrings } from '../../i18n/translations';
 import { MagneticButton } from '../ui/MagneticButton';
-import { StarSpark } from '../ui/RingsMark';
 
 interface ContactSectionProps {
   strings: UIStrings['contact'];
@@ -143,9 +142,9 @@ export function ContactSection({ strings }: ContactSectionProps) {
           transition={{ duration: 0.45 }}
           className="mb-12"
         >
-          <div className="flex items-center gap-2.5 mb-3">
-            <StarSpark size={14} />
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF5A1F]">
+          <div className="inline-flex items-center gap-3 mb-3.5">
+            <span className="h-[3px] w-7 rounded-full bg-[#FF5A1F] shadow-[0_0_10px_rgba(255,90,31,0.75)]" />
+            <p className="font-sans text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-[#FF5A1F]">
               {strings.eyebrow}
             </p>
           </div>

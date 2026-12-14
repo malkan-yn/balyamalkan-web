@@ -6,7 +6,6 @@ import { certificates } from '../../data/certificates';
 import { projects } from '../../data/projects';
 import type { UIStrings } from '../../i18n/translations';
 import { AnimatedCounter } from '../ui/AnimatedCounter';
-import { StarSpark } from '../ui/RingsMark';
 import { TiltCard } from '../ui/TiltCard';
 
 interface AboutSectionProps {
@@ -127,9 +126,9 @@ export function AboutSection({ strings }: AboutSectionProps) {
             className="lg:col-span-7 space-y-6"
           >
             <div>
-              <div className="flex items-center gap-2.5 mb-2.5">
-                <StarSpark size={14} />
-                <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF5A1F]">
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="h-[3px] w-7 rounded-full bg-[#FF5A1F] shadow-[0_0_10px_rgba(255,90,31,0.75)]" />
+                <p className="font-sans text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-[#FF5A1F]">
                   {strings.eyebrow}
                 </p>
               </div>

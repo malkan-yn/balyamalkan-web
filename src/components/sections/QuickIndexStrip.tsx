@@ -1,5 +1,4 @@
 import { profile } from '../../data/profile';
-import { StarSpark } from '../ui/RingsMark';
 
 const quickItems = [
   { href: '#about', code: '01', label: 'Tentang & Bio' },
@@ -24,7 +23,7 @@ export function QuickIndexStrip() {
   return (
     <div className="border-y border-white/10 bg-[#0D0D0D]/80 backdrop-blur-xl py-3.5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <StarSpark size={14} className="shrink-0" />
+        <span className="h-2 w-2 rounded-full bg-[#FF5A1F] shrink-0 shadow-[0_0_8px_#FF5A1F]" />
         {quickItems.map((item) => (
           <a
             key={item.href}

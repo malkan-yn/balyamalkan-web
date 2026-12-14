@@ -8,7 +8,7 @@ export const experiences: ExperienceBlock[] = [
   {
     id: 'exp-game-expo',
     category: 'Teknologi',
-    badge: 'GAME PROGRAMMER // PPLG',
+    badge: 'GAME PROGRAMMER · PPLG',
     organization: 'Pameran Pembuatan Gim — SMK Negeri 1 Purwokerto',
     role: 'Programmer Tim Pembuatan Game',
     period: 'XII PPLG 1',
@@ -43,7 +43,7 @@ export const experiences: ExperienceBlock[] = [
   {
     id: 'exp-lima-menit-purna',
     category: 'Organisasi',
-    badge: 'ORGANISASI // PURNA',
+    badge: 'ORGANISASI · PURNA',
     organization: 'Kepengurusan Organisasi — SMK Negeri 1 Purwokerto',
     role: '5 Menit Sebelum Purna',
     period: 'Periode 2025 / 2026',
@@ -79,7 +79,7 @@ export const experiences: ExperienceBlock[] = [
   {
     id: 'exp-basket',
     category: 'Organisasi',
-    badge: 'KETUA // JERSEY #14',
+    badge: 'KETUA · JERSEY #14',
     organization: 'Basketball Smecone — SMK Negeri 1 Purwokerto',
     role: 'Ketua Ekstrakurikuler Basket',
     period: 'Masa Bakti 2025 / 2026',
@@ -97,7 +97,7 @@ export const experiences: ExperienceBlock[] = [
   {
     id: 'exp-hiking',
     category: 'Outdoor',
-    badge: 'EXPEDITION // 3.153 MDPL',
+    badge: 'EKSPEDISI · 3.153 MDPL',
     organization: 'Pendakian Gunung Indonesia',
     role: 'Pendaki — Puncak Sindoro Via Watu Lunyu',
     period: 'Pengalaman Alam Bebas',
