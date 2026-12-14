@@ -26,8 +26,8 @@ export const profile: ProfileData = {
       tag: 'XII PPLG 1 • SOFTWARE & GAME DEV',
     },
   ],
-  aboutPhotoUrl: '/images/profile/balya-mountain-deck.jpg',
-  aboutPhotoAlt: 'Balya Malkan berfoto dengan latar pegunungan yang cerah',
+  aboutPhotoUrl: '/images/profile/balya-jas-hitam.jpg',
+  aboutPhotoAlt: 'Balya Malkan mengenakan jas hitam',
   aboutTabs: [
     {
       id: 'bio',

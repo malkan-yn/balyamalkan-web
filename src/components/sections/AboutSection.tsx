@@ -86,7 +86,7 @@ export function AboutSection({ strings }: AboutSectionProps) {
                   alt={profile.aboutPhotoAlt}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"
                 />
 
                 {/* Top Floating Glass Badges */}

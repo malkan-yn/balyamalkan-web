@@ -110,7 +110,7 @@ export interface ExperienceBlock {
   galleryOrgKey?: GalleryCategory;
 }
 
-export type GalleryCategory = 'genaksi' | 'basket' | 'pmr' | 'pendakian';
+export type GalleryCategory = 'genaksi' | 'basket' | 'pmr' | 'pendakian' | 'prestasi';
 
 export interface GalleryItem {
   id: string;

@@ -5,7 +5,7 @@ import type { GalleryItem } from '../types';
  * Seluruh foto berasal dari unggahan asli di folder public/images/.
  */
 export const galleryItems: GalleryItem[] = [
-  // GENAKSI
+  // GENAKSI & Organisasi
   {
     id: 'gal-genaksi-1',
     org: 'genaksi',
@@ -24,8 +24,26 @@ export const galleryItems: GalleryItem[] = [
     date: 'Periode 2025/2026',
     featured: true,
   },
+  {
+    id: 'gal-genaksi-3',
+    org: 'genaksi',
+    label: 'GENAKSI',
+    src: '/images/organisasi/genaksi/genaksi-forum.jpg',
+    caption: 'Forum GENAKSI — agenda Final Selangkah Pemilihan Ketua Ekstrakurikuler di aula SMKN 1 Purwokerto',
+    date: 'Periode 2025/2026',
+    featured: false,
+  },
+  {
+    id: 'gal-org-purna',
+    org: 'genaksi',
+    label: 'Organisasi',
+    src: '/images/organisasi/genaksi/lima-menit-sebelum-purna.jpg',
+    caption: '5 Menit Sebelum Purna — kebersamaan pengurus organisasi menjelang berakhirnya masa bakti',
+    date: 'Periode 2025/2026',
+    featured: false,
+  },
 
-  // Pendakian Gunung
+  // Pendakian Gunung & Langit Malam
   {
     id: 'gal-hike-1',
     org: 'pendakian',
@@ -34,6 +52,15 @@ export const galleryItems: GalleryItem[] = [
     caption: 'Berhasil mencapai Puncak Gunung Sindoro 3.153 MDPL Via Watu Lunyu - Kapencar',
     date: 'Ekspedisi Sindoro',
     featured: true,
+  },
+  {
+    id: 'gal-hike-4',
+    org: 'pendakian',
+    label: 'Pendakian',
+    src: '/images/pendakian/langit-gunung.jpg',
+    caption: 'Menatap bentangan langit malam berbintang dari balik pegunungan saat perjalanan alam bebas',
+    date: 'Pendakian Gunung',
+    featured: false,
   },
   {
     id: 'gal-hike-2',
@@ -63,6 +90,33 @@ export const galleryItems: GalleryItem[] = [
     caption: 'Seragam resmi PMR Wira Unit SMK Negeri 1 Purwokerto — Divisi Perlengkapan 2025/2026',
     date: 'Periode 2025/2026',
     featured: true,
+  },
+  {
+    id: 'gal-pmr-studio',
+    org: 'pmr',
+    label: 'PMR Wira',
+    src: '/images/organisasi/pmr/pmr-studio.jpg',
+    caption: 'Foto studio bersama anggota putra PMR Wira Unit SMK Negeri 1 Purwokerto',
+    date: 'Periode 2025/2026',
+    featured: false,
+  },
+  {
+    id: 'gal-pmr-anjangsana',
+    org: 'pmr',
+    label: 'PMR Wira',
+    src: '/images/organisasi/pmr/pmr-anjangsana.jpg',
+    caption: 'Kegiatan Anjangsana Anjangsini bersama rekan PMR Wira Unit SMK Negeri 1 Purwokerto',
+    date: 'Anjangsana Anjangsini',
+    featured: false,
+  },
+  {
+    id: 'gal-pmr-kegiatan',
+    org: 'pmr',
+    label: 'PMR Wira',
+    src: '/images/organisasi/pmr/pmr-kegiatan.jpg',
+    caption: 'Kebersamaan anggota PMR Wira Unit SMK Negeri 1 Purwokerto di halaman sekolah',
+    date: 'Periode 2025/2026',
+    featured: false,
   },
 
   // Basketball Smecone
@@ -94,6 +148,33 @@ export const galleryItems: GalleryItem[] = [
     featured: false,
   },
   {
+    id: 'gal-basket-league',
+    org: 'basket',
+    label: 'Basket #14',
+    src: '/images/organisasi/basket/basket-league.jpg',
+    caption: 'Skuad Basketball Smecone (#14, #9, #15) di ajang kompetisi liga basket',
+    date: 'Kompetisi Basket',
+    featured: false,
+  },
+  {
+    id: 'gal-basket-bukber-1',
+    org: 'basket',
+    label: 'Basket Bukber',
+    src: '/images/organisasi/basket/basket-bukber-tangga.jpg',
+    caption: 'Acara buka bersama keluarga besar Basketball Smecone SMKN 1 Purwokerto',
+    date: 'Bukber Basket Smecone',
+    featured: false,
+  },
+  {
+    id: 'gal-basket-bukber-2',
+    org: 'basket',
+    label: 'Basket Bukber',
+    src: '/images/organisasi/basket/basket-bukber-bersama.jpg',
+    caption: 'Kebersamaan hangat skuad Basketball Smecone dalam acara buka puasa bersama',
+    date: 'Bukber Basket Smecone',
+    featured: false,
+  },
+  {
     id: 'gal-basket-4',
     org: 'basket',
     label: 'Sertifikat Ketua',
@@ -101,5 +182,25 @@ export const galleryItems: GalleryItem[] = [
     caption: 'Sertifikat resmi Ketua Kepengurusan Ekstrakurikuler Basketball SMKN 1 Purwokerto 2025/2026 (No. 400.3.8/0972-011/2026)',
     date: '07 September 2026',
     featured: true,
+  },
+
+  // Prestasi & Momen
+  {
+    id: 'gal-prestasi-handball',
+    org: 'prestasi',
+    label: 'Handball',
+    src: '/images/prestasi/handball-trophies.jpg',
+    caption: 'Dua trofi kejuaraan olahraga cabang Handball bersama tim',
+    date: 'Prestasi Olahraga',
+    featured: false,
+  },
+  {
+    id: 'gal-prestasi-smp',
+    org: 'prestasi',
+    label: 'Kelulusan SMP',
+    src: '/images/prestasi/smpn7-kelulusan.jpg',
+    caption: 'Momen pelepasan siswa-siswi SMP Negeri 7 Purwokerto sebelum melanjutkan ke SMKN 1 Purwokerto',
+    date: 'SMPN 7 Purwokerto',
+    featured: false,
   },
 ];

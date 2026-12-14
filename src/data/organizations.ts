@@ -2,7 +2,7 @@ import type { ExperienceBlock } from '../types';
 
 /**
  * Pengalaman seimbang lintas bidang:
- * Teknologi (Pameran Game), Organisasi (GENAKSI, PMR Wira Unit, Basket Smecone), & Outdoor (Pendakian Gunung).
+ * Teknologi (Pameran Game), Organisasi (GENAKSI, PMR Wira Unit, Basket Smecone, 5 Menit Sebelum Purna), & Outdoor (Pendakian Gunung).
  */
 export const experiences: ExperienceBlock[] = [
   {
@@ -37,6 +37,24 @@ export const experiences: ExperienceBlock[] = [
       'Berkoordinasi bersama para ketua ekstrakurikuler lain dari berbagai bidang.',
       'Terlibat dalam kegiatan bersama dan konsolidasi program kerja lintas organisasi.',
       'Melatih kemampuan negosiasi, empati organisasi, dan kerja sama skala sekolah.',
+    ],
+    galleryOrgKey: 'genaksi',
+  },
+  {
+    id: 'exp-lima-menit-purna',
+    category: 'Organisasi',
+    badge: 'ORGANISASI // PURNA',
+    organization: 'Kepengurusan Organisasi — SMK Negeri 1 Purwokerto',
+    role: '5 Menit Sebelum Purna',
+    period: 'Periode 2025 / 2026',
+    mainImage: '/images/organisasi/genaksi/lima-menit-sebelum-purna.jpg',
+    mainImageAlt: '5 Menit Sebelum Purna — kebersamaan pengurus organisasi sebelum purna tugas',
+    summary:
+      'Momen berkesan menjelang berakhirnya masa bakti kepengurusan organisasi di SMK Negeri 1 Purwokerto. Menutup periode pengabdian dengan solidaritas dan rasa kebersamaan bersama rekan-rekan pengurus.',
+    highlights: [
+      'Mengawal estafet kepengurusan organisasi agar berjalan tertib hingga akhir periode.',
+      'Menjaga kekompakan lintas pengurus selama bertugas di lapangan.',
+      'Menjadi pengingat pentingnya dedikasi hingga detik terakhir masa bakti.',
     ],
     galleryOrgKey: 'genaksi',
   },

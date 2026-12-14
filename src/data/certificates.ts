@@ -7,6 +7,17 @@ import type { Certificate } from '../types';
  */
 export const certificates: Certificate[] = [
   {
+    id: 'cert-skillva-sdlc',
+    title: 'Software Development Life Cycle',
+    issuer: 'Skillva',
+    level: 'Tersertifikasi',
+    category: 'Software',
+    issuedAt: '14 Desember 2026',
+    credentialId: 'SKV-635BEB42C193',
+    image: '/images/certs/sertifikat-6.jpg',
+    url: 'https://skillva.my.id/certificates/SKV-635BEB42C193',
+  },
+  {
     id: 'cert-dicoding-industri',
     title: 'Sertifikat Industri — Junior Front-End Engineer',
     issuer: 'Dicoding Indonesia',
@@ -20,9 +31,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-frontend',
-    title: 'Belajar Membuat Front-End Web untuk Pemula',
+    title: 'Pengembangan Front-End Web',
     issuer: 'Dicoding Indonesia',
-    level: 'Pemula',
+    level: 'Front-End',
     category: 'Web',
     issuedAt: '27 September 2026',
     expiresAt: '27 September 2029',
@@ -32,9 +43,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-js',
-    title: 'Belajar Dasar Pemrograman JavaScript',
+    title: 'Pemrograman JavaScript',
     issuer: 'Dicoding Indonesia',
-    level: 'Dasar',
+    level: 'JavaScript',
     category: 'Web',
     issuedAt: '27 September 2026',
     expiresAt: '27 September 2029',
@@ -53,9 +64,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-web',
-    title: 'Belajar Dasar Pemrograman Web',
+    title: 'Pemrograman Web',
     issuer: 'Dicoding Indonesia',
-    level: 'Dasar',
+    level: 'Web',
     category: 'Web',
     issuedAt: '31 Agustus 2026',
     expiresAt: '31 Agustus 2029',

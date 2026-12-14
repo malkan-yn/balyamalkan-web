@@ -20,6 +20,7 @@ const filterLabels: { id: 'ALL' | GalleryCategory; label: string }[] = [
   { id: 'pendakian', label: 'Pendakian Gunung' },
   { id: 'pmr', label: 'PMR Wira' },
   { id: 'basket', label: 'Basket #14' },
+  { id: 'prestasi', label: 'Prestasi & Momen' },
 ];
 
 function GalleryThumbCard({
