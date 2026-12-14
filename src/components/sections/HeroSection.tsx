@@ -139,19 +139,20 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
             {/* Inner Orange Circle — Very Slow Rotation */}
             <motion.div
               animate={reducedMotion ? undefined : { rotate: 360 }}
-              transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-[210px] w-[210px] sm:h-[320px] sm:w-[320px] rounded-full border border-[#FF5A1F]/35"
+              transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[210px] w-[210px] sm:h-[320px] sm:w-[320px] rounded-full border border-[#FF5A1F]/40"
             >
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#FF5A1F]/70 shadow-[0_0_10px_#FF5A1F]" />
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#FF5A1F] shadow-[0_0_12px_#FF5A1F]" />
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F]/65" />
             </motion.div>
 
             {/* Outer Concentric Circle — Very Slow Reverse Rotation */}
             <motion.div
               animate={reducedMotion ? undefined : { rotate: -360 }}
-              transition={{ duration: 85, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-[265px] w-[265px] sm:h-[390px] sm:w-[390px] rounded-full border border-white/10"
+              transition={{ duration: 76, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[265px] w-[265px] sm:h-[390px] sm:w-[390px] rounded-full border border-dashed border-white/15"
             >
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F]/45" />
+              <span className="absolute top-1/2 -right-1 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F]/60" />
             </motion.div>
           </div>
 

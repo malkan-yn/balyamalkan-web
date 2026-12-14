@@ -31,15 +31,13 @@ function GalleryThumbCard({
   onOpen: () => void;
   index: number;
 }) {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <motion.button
       type="button"
       layout
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
       onClick={onOpen}
       data-cursor={item.org === 'basket' ? 'basket' : 'view'}
@@ -48,30 +46,24 @@ function GalleryThumbCard({
         item.featured ? 'sm:col-span-2 aspect-[16/10]' : 'aspect-[4/3]'
       }`}
     >
-      {!loaded && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#161616] to-[#FF5A1F]/15" />
-      )}
       <img
         src={item.src}
         alt={item.caption}
-        loading="lazy"
+        loading="eager"
         decoding="async"
-        onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-105 ${
-          loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'
-        }`}
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
 
       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
         <span className="rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FF5A1F]">
           {item.label}
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 text-white opacity-85 transition-all group-hover:opacity-100 group-hover:border-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-[#0A0A0A]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 text-white opacity-90 transition-all group-hover:opacity-100 group-hover:border-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-[#0A0A0A]">
           <Expand className="h-3.5 w-3.5" />
         </span>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
+      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-transparent">
         <p className="text-xs sm:text-sm font-semibold text-white line-clamp-2 group-hover:text-[#FF5A1F] transition-colors">
           {item.caption}
         </p>
@@ -95,7 +87,7 @@ export function GallerySection({
   }, [activeFilter]);
 
   return (
-    <section id="gallery" className="py-20 sm:py-28">
+    <section id="gallery" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
           <SectionHeader

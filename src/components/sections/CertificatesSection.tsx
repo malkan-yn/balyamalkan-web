@@ -35,7 +35,6 @@ function CertificateCard({
   onPreview: (cert: Certificate) => void;
 }) {
   const [imgError, setImgError] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
     <TiltCard
@@ -53,11 +52,7 @@ function CertificateCard({
         aria-label={`Buka pratinjau sertifikat ${cert.title} dari ${cert.issuer}`}
         className="text-left w-full focus:outline-none group/btn"
       >
-        <div className="relative overflow-hidden rounded-2xl aspect-[7/5] mb-4 border border-white/10 bg-[#141414]">
-          {!imgLoaded && !imgError && (
-            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#161616] to-[#FF5A1F]/15" />
-          )}
-
+        <div className="relative overflow-hidden rounded-2xl aspect-[7/5] mb-4 border border-white/12 bg-[#161616]">
           {!cert.image || imgError ? (
             <div className="h-full w-full bg-gradient-to-br from-[#0A0A0A] via-[#1A0E09] to-[#FF5A1F]/35 p-4 flex flex-col justify-between text-left">
               <div className="flex items-center justify-between gap-2 pt-7">
@@ -81,21 +76,18 @@ function CertificateCard({
             <img
               src={cert.image}
               alt={`Sertifikat ${cert.title} dari ${cert.issuer}`}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               draggable={false}
-              onLoad={() => setImgLoaded(true)}
               onError={() => setImgError(true)}
-              className={`h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.03] ${
-                imgLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           )}
 
-          {/* Subtle dark vignette for badge legibility */}
+          {/* Subtle vignette for top pills */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/65 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/70 to-transparent"
           />
 
           <div className="absolute top-3 left-3 flex items-center gap-2">
@@ -113,17 +105,24 @@ function CertificateCard({
           )}
 
           {/* Hover Preview Pill */}
-          <div className="pointer-events-none absolute bottom-3 right-3 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+          <div className="pointer-events-none absolute bottom-3 right-3 opacity-90 sm:opacity-0 sm:translate-y-1 transition-all duration-200 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white shadow-lg">
               <Expand className="h-3 w-3 text-[#FF5A1F]" />
-              <span>Pratinjau</span>
+              <span>Buka Pratinjau</span>
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
-          <Award className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{cert.issuer}</span>
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <Award className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{cert.issuer}</span>
+          </span>
+          {cert.credentialId && (
+            <span className="text-[10px] text-[#A1A1A1] truncate max-w-[130px]">
+              #{cert.credentialId}
+            </span>
+          )}
         </div>
 
         <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 min-h-[2.75rem] mb-3 group-hover:text-[#FF5A1F] transition-colors">
@@ -149,7 +148,7 @@ function CertificateCard({
               }
             }}
             aria-label={`Verifikasi sertifikat ${cert.title} di tab baru`}
-            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/45 bg-[#FF5A1F]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/50 bg-[#FF5A1F]/12 px-3 py-1 text-[11px] font-semibold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
           >
             <span>Verifikasi</span>
             <ExternalLink className="h-3 w-3" />
@@ -162,7 +161,7 @@ function CertificateCard({
               onPreview(cert);
             }}
             aria-label={`Lihat sertifikat ${cert.title}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
           >
             <span>Lihat</span>
             <Expand className="h-3 w-3" />
@@ -175,7 +174,7 @@ function CertificateCard({
 
 export function CertificatesSection({ strings }: CertificatesSectionProps) {
   const reducedMotion = useReducedMotion();
-  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
+  const [viewMode, setViewMode] = useState<'grid' | 'marquee'>('grid');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -199,7 +198,6 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
     return certificates.filter((c) => c.category === selectedCategory);
   }, [selectedCategory]);
 
-  // Only enable continuous marquee loop when 3+ items exist so small filters don't show duplicate cards side-by-side
   const canMarqueeScroll = viewMode === 'marquee' && filteredCertificates.length >= 3;
 
   const marqueeItems = useMemo(() => {
@@ -278,7 +276,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
   };
 
   return (
-    <section id="certificates" className="py-20 sm:py-28">
+    <section id="certificates" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
           <div>
@@ -287,10 +285,10 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               title={strings.title}
               subtitle={strings.subtitle}
             />
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] backdrop-blur-md px-3.5 py-1.5 font-mono text-xs text-[#A1A1A1]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#FF5A1F]" />
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 backdrop-blur-md px-4 py-1.5 font-mono text-xs text-white">
+              <ShieldCheck className="h-4 w-4 text-[#FF5A1F]" />
               <span>
-                <strong className="text-white">{certificates.length}</strong> Sertifikat Resmi Terkumpul
+                <strong className="text-[#FF5A1F]">{certificates.length}</strong> Sertifikat Resmi &amp; Terverifikasi — Klik kartu untuk pratinjau penuh
               </span>
             </div>
           </div>
@@ -299,21 +297,8 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
             <div
               role="group"
               aria-label="Mode tampilan sertifikat"
-              className="inline-flex rounded-full border border-white/15 bg-[#111111]/85 backdrop-blur-md p-1"
+              className="inline-flex rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md p-1"
             >
-              <button
-                type="button"
-                onClick={() => setViewMode('marquee')}
-                aria-pressed={viewMode === 'marquee'}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
-                  viewMode === 'marquee'
-                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
-                    : 'text-[#A1A1A1] hover:text-white'
-                }`}
-              >
-                <Play className="h-3.5 w-3.5" />
-                <span>{strings.modeCarousel}</span>
-              </button>
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
@@ -326,6 +311,19 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
                 <span>{strings.modeGrid}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('marquee')}
+                aria-pressed={viewMode === 'marquee'}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+                  viewMode === 'marquee'
+                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
+                    : 'text-[#A1A1A1] hover:text-white'
+                }`}
+              >
+                <Play className="h-3.5 w-3.5" />
+                <span>{strings.modeCarousel}</span>
               </button>
             </div>
 
@@ -342,7 +340,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
         </div>
 
         {/* Category Filter + Carousel Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori sertifikat">
             <button
               type="button"
@@ -352,7 +350,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                 selectedCategory === 'ALL'
                   ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
-                  : 'bg-[#111111]/80 border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
+                  : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
               }`}
             >
               {strings.allFilter} ({certificates.length})
@@ -370,7 +368,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                   className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                     active
                       ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
-                      : 'bg-[#111111]/80 border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
+                      : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
                   }`}
                 >
                   {cat} ({count})
@@ -388,7 +386,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                 type="button"
                 onClick={() => nudge(-1)}
                 aria-label="Geser sertifikat ke kiri"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111]/85 text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -396,7 +394,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                 type="button"
                 onClick={() => nudge(1)}
                 aria-label="Geser sertifikat ke kanan"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111]/85 text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -404,7 +402,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
           )}
         </div>
 
-        {/* Marquee Carousel vs Grid */}
+        {/* Showcase Grid vs Marquee Carousel */}
         {canMarqueeScroll ? (
           <div
             ref={trackRef}
@@ -435,13 +433,13 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCertificates.map((cert, idx) => (
               <motion.div
                 key={cert.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
               >
                 <CertificateCard

@@ -198,8 +198,12 @@ export function ContactSection({ strings }: ContactSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45 }}
-            className="glass-panel lg:col-span-7 rounded-3xl p-6 sm:p-8"
+            className="glass-panel lg:col-span-7 relative overflow-hidden rounded-3xl p-6 sm:p-8"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#FF5A1F]/65 to-transparent"
+            />
             <h3 className="font-editorial text-2xl sm:text-3xl text-white mb-6">
               {strings.formTitle}
             </h3>
@@ -298,8 +302,12 @@ export function ContactSection({ strings }: ContactSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="glass-panel lg:col-span-5 rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
+            className="glass-panel lg:col-span-5 relative overflow-hidden rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A1F] mb-5">
                 {strings.socialsLabel}

@@ -27,8 +27,8 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
     let cancelled = false;
     let rafId = 0;
     const startedAt = performance.now();
-    const minDuration = 520;
-    const hardTimeout = 1050;
+    const minDuration = 1050;
+    const hardTimeout = 1500;
     let assetsReady = false;
 
     const preloadHeroAsset = new Promise<void>((resolve) => {
@@ -69,16 +69,15 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
           if (!cancelled) {
             onStartReveal?.();
             setVisible(false);
-            window.setTimeout(onDone, 520);
+            window.setTimeout(onDone, 620);
           }
-        }, 120);
+        }, 140);
         return;
       }
 
-      // Smoothly progress toward 92% until assets + minimum beat settle
       const easedTarget = assetsReady
         ? Math.min(98, Math.round(minRatio * 98))
-        : Math.min(90, Math.round((1 - Math.pow(1 - minRatio * 0.9, 2)) * 90));
+        : Math.min(92, Math.round((1 - Math.pow(1 - minRatio * 0.92, 2)) * 92));
 
       setProgress((prev) => (easedTarget > prev ? easedTarget : prev));
       rafId = requestAnimationFrame(tick);
@@ -91,7 +90,7 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
       cancelAnimationFrame(rafId);
       window.clearTimeout(finishTimer);
     };
-  }, [reducedMotion, onDone]);
+  }, [reducedMotion, onStartReveal, onDone]);
 
   const handleSkip = () => {
     completedRef.current = true;
@@ -110,9 +109,9 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
           exit={{
             y: '-100%',
             opacity: 0.96,
-            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0A0A0A] p-6 sm:p-10 border-b border-[#FF5A1F]/40 overflow-hidden"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0A0A0A] p-6 sm:p-10 border-b border-[#FF5A1F]/45 overflow-hidden"
         >
           {/* Ambient radial aura */}
           <div
@@ -120,10 +119,10 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
             className="pointer-events-none absolute inset-0 flex items-center justify-center"
           >
             <motion.div
-              animate={{ scale: [0.95, 1.08, 1], opacity: [0.22, 0.36, 0.25] }}
+              animate={{ scale: [0.95, 1.1, 1], opacity: [0.24, 0.4, 0.28] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] rounded-full blur-[110px]"
-              style={{ background: 'rgba(255, 90, 31, 0.35)' }}
+              className="h-[280px] w-[280px] sm:h-[360px] sm:w-[360px] rounded-full blur-[110px]"
+              style={{ background: 'rgba(255, 90, 31, 0.36)' }}
             />
           </div>
 
@@ -145,42 +144,47 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
             </button>
           </div>
 
-          {/* Centered BM Brand + Name + Orange Progress Bar */}
+          {/* Centered BM Emblem + BALYA MALKAN + Orange Progress Indicator */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            initial={{ opacity: 0, scale: 0.92, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 my-auto mx-auto flex flex-col items-center text-center max-w-md w-full"
           >
-            <div className="relative flex items-center justify-center mb-5">
-              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-3xl border border-white/15 bg-[#111111]/90 backdrop-blur-xl shadow-[0_0_40px_rgba(255,90,31,0.18)]">
+            <div className="relative flex items-center justify-center mb-6">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                className="absolute h-28 w-28 sm:h-32 sm:w-32 rounded-full border border-dashed border-[#FF5A1F]/45"
+              />
+              <div className="flex h-22 w-22 sm:h-24 sm:w-24 items-center justify-center rounded-3xl border border-white/15 bg-[#121214]/90 backdrop-blur-xl shadow-[0_0_45px_rgba(255,90,31,0.22)]">
                 <div className="flex flex-col items-center">
                   <RingsMark size={28} />
-                  <span className="font-editorial text-xl sm:text-2xl tracking-wider text-white mt-1">
+                  <span className="font-editorial text-2xl tracking-wider text-white mt-1">
                     BM
                   </span>
                 </div>
               </div>
             </div>
 
-            <h2 className="font-editorial text-3xl sm:text-4xl tracking-[0.06em] text-white uppercase">
+            <h2 className="font-editorial text-3xl sm:text-5xl tracking-[0.06em] text-white uppercase">
               BALYA MALKAN
             </h2>
-            <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#A1A1A1]">
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.24em] text-[#A1A1A1]">
               SOFTWARE &amp; GAME DEVELOPER
             </p>
 
             {/* Orange Progress Indicator */}
-            <div className="mt-7 w-full max-w-[260px] space-y-2">
+            <div className="mt-7 w-full max-w-[270px] space-y-2.5">
               <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-[#FF5A1F] to-[#FF8A3D] shadow-[0_0_14px_rgba(255,90,31,0.8)]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#FF5A1F] to-[#FF8A3D] shadow-[0_0_14px_rgba(255,90,31,0.85)]"
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
                 />
               </div>
               <div className="flex items-center justify-between font-mono text-[11px] text-[#A1A1A1]">
-                <span>MENYIAPKAN ASET</span>
+                <span>MENYIAPKAN PORTOFOLIO</span>
                 <span className="text-[#FF5A1F] font-bold tabular-nums">{progress}%</span>
               </div>
             </div>

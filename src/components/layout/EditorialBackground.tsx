@@ -4,14 +4,18 @@ export function EditorialBackground() {
       {/* Thin architectural grid */}
       <div className="editorial-grid absolute inset-0" />
 
-      {/* Orange corner ambient glows */}
+      {/* Subtle ambient orange orbs for glassmorphism depth on scroll */}
       <div
-        className="absolute -top-44 -right-36 h-[460px] w-[460px] rounded-full blur-[150px]"
+        className="absolute -top-40 -right-32 h-[500px] w-[500px] rounded-full blur-[160px]"
         style={{ background: 'rgba(255, 90, 31, 0.16)' }}
       />
       <div
-        className="absolute -bottom-48 -left-40 h-[440px] w-[440px] rounded-full blur-[150px]"
-        style={{ background: 'rgba(255, 107, 0, 0.12)' }}
+        className="absolute top-[42%] left-[-12%] h-[420px] w-[420px] rounded-full blur-[170px]"
+        style={{ background: 'rgba(255, 90, 31, 0.11)' }}
+      />
+      <div
+        className="absolute -bottom-44 right-[10%] h-[460px] w-[460px] rounded-full blur-[160px]"
+        style={{ background: 'rgba(255, 107, 0, 0.14)' }}
       />
 
       {/* Fine grain/noise texture */}
