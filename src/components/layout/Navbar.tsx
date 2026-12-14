@@ -3,15 +3,18 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { UIStrings } from '../../i18n/translations';
 import { profile } from '../../data/profile';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { RingsMark } from '../ui/RingsMark';
 
 interface NavbarProps {
   strings: UIStrings['nav'];
+  ready?: boolean;
 }
 
-export function Navbar({ strings }: NavbarProps) {
+export function Navbar({ strings, ready = true }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const links = [
     { href: '#about', label: strings.about },
@@ -31,7 +34,12 @@ export function Navbar({ strings }: NavbarProps) {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
-      <div className="mx-auto max-w-6xl pointer-events-auto">
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: -18 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-6xl pointer-events-auto"
+      >
         <nav
           aria-label="Navigasi utama"
           className={`flex items-center justify-between rounded-full px-4 sm:px-5 py-2.5 transition-all duration-300 border ${
@@ -42,10 +50,12 @@ export function Navbar({ strings }: NavbarProps) {
         >
           <a
             href="#hero"
-            className="flex items-center gap-2.5 font-mono text-xs sm:text-sm font-bold tracking-wider text-white"
+            className="flex items-center gap-2.5 font-mono text-xs sm:text-sm font-bold tracking-wider text-white group"
           >
             <RingsMark size={26} />
-            <span>{profile.shortName}</span>
+            <span className="transition-colors group-hover:text-[#FF5A1F]">
+              {profile.shortName}
+            </span>
             <span className="hidden lg:inline text-[#A1A1A1] font-normal">
               // {profile.domain}
             </span>
@@ -67,7 +77,7 @@ export function Navbar({ strings }: NavbarProps) {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="rounded-full bg-[#FF5A1F] px-4 sm:px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0A] transition-colors hover:bg-[#FF6B00]"
+              className="rounded-full bg-[#FF5A1F] px-4 sm:px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0A] transition-all hover:bg-[#FF6B00] hover:shadow-[0_0_20px_rgba(255,90,31,0.45)]"
             >
               {strings.contactCta}
             </a>
@@ -109,7 +119,7 @@ export function Navbar({ strings }: NavbarProps) {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </header>
   );
 }

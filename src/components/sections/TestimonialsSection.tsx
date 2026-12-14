@@ -27,7 +27,7 @@ export function TestimonialsSection({ strings }: TestimonialsSectionProps) {
               type="button"
               onClick={prev}
               aria-label={strings.prev}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -35,15 +35,26 @@ export function TestimonialsSection({ strings }: TestimonialsSectionProps) {
               type="button"
               onClick={next}
               aria-label={strings.next}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-white/12 bg-[#111111] p-6 sm:p-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.45 }}
+          className="glass-panel relative overflow-hidden rounded-[2rem] p-6 sm:p-12"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-[#FF5A1F]/10 blur-[80px]"
+          />
+
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-6">
             <Quote className="h-8 w-8 text-[#FF5A1F]" />
             {current.isPlaceholder && (
               <span className="rounded-full border border-[#FF5A1F]/40 bg-[#FF5A1F]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FF5A1F]">
@@ -59,7 +70,7 @@ export function TestimonialsSection({ strings }: TestimonialsSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="space-y-6"
+              className="relative z-10 space-y-6"
             >
               <blockquote className="text-xl sm:text-3xl font-semibold text-white leading-snug max-w-4xl">
                 &ldquo;{current.quote}&rdquo;
@@ -89,7 +100,7 @@ export function TestimonialsSection({ strings }: TestimonialsSectionProps) {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

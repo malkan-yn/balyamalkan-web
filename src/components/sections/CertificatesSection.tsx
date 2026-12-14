@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   Award,
@@ -9,40 +9,55 @@ import {
   ExternalLink,
   LayoutGrid,
   Play,
+  ShieldCheck,
 } from 'lucide-react';
 import { certificates } from '../../data/certificates';
 import { profile } from '../../data/profile';
-import type { Certificate, GalleryItem } from '../../types';
+import type { Certificate } from '../../types';
 import type { UIStrings } from '../../i18n/translations';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { GalleryLightbox } from '../ui/GalleryLightbox';
+import { CertificateModal } from '../ui/CertificateModal';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TiltCard } from '../ui/TiltCard';
 
 interface CertificatesSectionProps {
   strings: UIStrings['certificates'];
-  lightboxStrings: UIStrings['gallery'];
+  lightboxStrings?: UIStrings['gallery'];
 }
 
 function CertificateCard({
   cert,
   onGuardClick,
-  onOpenLightbox,
+  onPreview,
 }: {
   cert: Certificate;
   onGuardClick?: () => boolean;
-  onOpenLightbox: (cert: Certificate) => void;
+  onPreview: (cert: Certificate) => void;
 }) {
   const [imgError, setImgError] = useState(false);
-  const hasUrl = Boolean(cert.url);
+  const [imgLoaded, setImgLoaded] = useState(false);
 
-  const cardInner = (
+  return (
     <TiltCard
       cursorMode="view"
-      className="h-full rounded-3xl border border-white/12 bg-[#111111] p-4 flex flex-col justify-between transition-colors duration-300 group-hover:border-[#FF5A1F]"
+      className="glass-panel glass-card-hover group h-full rounded-3xl p-4 flex flex-col justify-between"
     >
-      <div>
-        <div className="relative overflow-hidden rounded-2xl aspect-[16/10] mb-4 border border-white/10 bg-[#161616]">
+      {/* Interactive Preview Trigger */}
+      <button
+        type="button"
+        onClick={() => {
+          if (onGuardClick && onGuardClick()) return;
+          onPreview(cert);
+        }}
+        draggable={false}
+        aria-label={`Buka pratinjau sertifikat ${cert.title} dari ${cert.issuer}`}
+        className="text-left w-full focus:outline-none group/btn"
+      >
+        <div className="relative overflow-hidden rounded-2xl aspect-[7/5] mb-4 border border-white/10 bg-[#141414]">
+          {!imgLoaded && !imgError && (
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#161616] to-[#FF5A1F]/15" />
+          )}
+
           {!cert.image || imgError ? (
             <div className="h-full w-full bg-gradient-to-br from-[#0A0A0A] via-[#1A0E09] to-[#FF5A1F]/35 p-4 flex flex-col justify-between text-left">
               <div className="flex items-center justify-between gap-2 pt-7">
@@ -69,24 +84,41 @@ function CertificateCard({
               loading="lazy"
               decoding="async"
               draggable={false}
+              onLoad={() => setImgLoaded(true)}
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className={`h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.03] ${
+                imgLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           )}
 
-          <div className="absolute top-3 left-3">
-            <span className="rounded-full bg-[#0A0A0A]/85 border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+          {/* Subtle dark vignette for badge legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/65 to-transparent"
+          />
+
+          <div className="absolute top-3 left-3 flex items-center gap-2">
+            <span className="rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
               {cert.category}
             </span>
           </div>
 
           {cert.level && (
             <div className="absolute top-3 right-3">
-              <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A]">
+              <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] shadow-sm">
                 {cert.level}
               </span>
             </div>
           )}
+
+          {/* Hover Preview Pill */}
+          <div className="pointer-events-none absolute bottom-3 right-3 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+              <Expand className="h-3 w-3 text-[#FF5A1F]" />
+              <span>Pratinjau</span>
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
@@ -94,80 +126,60 @@ function CertificateCard({
           <span className="truncate">{cert.issuer}</span>
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#FF5A1F] transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 min-h-[2.75rem] mb-3 group-hover:text-[#FF5A1F] transition-colors">
           {cert.title}
         </h3>
-      </div>
+      </button>
 
+      {/* Footer Actions */}
       <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs text-[#A1A1A1]">
         <span className="inline-flex items-center gap-1.5 truncate">
           <Calendar className="h-3.5 w-3.5 text-[#FF5A1F] shrink-0" />
           <span className="truncate">{cert.issuedAt}</span>
         </span>
 
-        {hasUrl ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/40 bg-[#FF5A1F]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF5A1F] shrink-0">
+        {cert.url ? (
+          <a
+            href={cert.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              if (onGuardClick && onGuardClick()) {
+                e.preventDefault();
+              }
+            }}
+            aria-label={`Verifikasi sertifikat ${cert.title} di tab baru`}
+            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/45 bg-[#FF5A1F]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
+          >
             <span>Verifikasi</span>
             <ExternalLink className="h-3 w-3" />
-          </span>
+          </a>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#161616] px-2.5 py-0.5 text-[11px] font-semibold text-white shrink-0 group-hover:border-[#FF5A1F] group-hover:text-[#FF5A1F]">
+          <button
+            type="button"
+            onClick={() => {
+              if (onGuardClick && onGuardClick()) return;
+              onPreview(cert);
+            }}
+            aria-label={`Lihat sertifikat ${cert.title}`}
+            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+          >
             <span>Lihat</span>
             <Expand className="h-3 w-3" />
-          </span>
+          </button>
         )}
       </div>
     </TiltCard>
   );
-
-  if (hasUrl) {
-    return (
-      <a
-        href={cert.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-          if (onGuardClick && onGuardClick()) {
-            e.preventDefault();
-          }
-        }}
-        draggable={false}
-        data-cursor="view"
-        className="group block h-full focus:outline-none"
-        aria-label={`Verifikasi sertifikat ${cert.title} dari ${cert.issuer} di tab baru`}
-      >
-        {cardInner}
-      </a>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        if (onGuardClick && onGuardClick()) return;
-        onOpenLightbox(cert);
-      }}
-      draggable={false}
-      data-cursor="view"
-      className="group block h-full w-full text-left focus:outline-none"
-      aria-label={`Lihat foto sertifikat ${cert.title} dari ${cert.issuer}`}
-    >
-      {cardInner}
-    </button>
-  );
 }
 
-export function CertificatesSection({
-  strings,
-  lightboxStrings,
-}: CertificatesSectionProps) {
+export function CertificatesSection({ strings }: CertificatesSectionProps) {
   const reducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [lightboxCertIndex, setLightboxCertIndex] = useState<number | null>(null);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const dragState = useRef({
@@ -187,32 +199,18 @@ export function CertificatesSection({
     return certificates.filter((c) => c.category === selectedCategory);
   }, [selectedCategory]);
 
-  const marqueeItems = useMemo(() => {
-    if (filteredCertificates.length === 0) return [];
-    return [...filteredCertificates, ...filteredCertificates];
-  }, [filteredCertificates]);
+  // Only enable continuous marquee loop when 3+ items exist so small filters don't show duplicate cards side-by-side
+  const canMarqueeScroll = viewMode === 'marquee' && filteredCertificates.length >= 3;
 
-  // Item sertifikat tanpa url eksternal yang bisa dibuka via lightbox
-  const lightboxItems: GalleryItem[] = useMemo(
-    () =>
-      certificates
-        .filter((c) => !c.url)
-        .map((c) => ({
-          id: c.id,
-          org: 'basket',
-          label: c.category,
-          src: c.image,
-          caption: `${c.title} — ${c.issuer}`,
-          date: c.credentialId ? `${c.issuedAt} • No. ${c.credentialId}` : c.issuedAt,
-          featured: true,
-        })),
-    []
-  );
+  const marqueeItems = useMemo(() => {
+    if (!canMarqueeScroll) return filteredCertificates;
+    return [...filteredCertificates, ...filteredCertificates];
+  }, [filteredCertificates, canMarqueeScroll]);
 
   useEffect(() => {
-    if (viewMode !== 'marquee' || reducedMotion || isPaused || isDragging) return;
+    if (!canMarqueeScroll || reducedMotion || isPaused || isDragging) return;
     const container = trackRef.current;
-    if (!container || filteredCertificates.length === 0) return;
+    if (!container) return;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -222,7 +220,7 @@ export function CertificatesSection({
       lastTime = now;
 
       const halfWidth = container.scrollWidth / 2;
-      if (halfWidth > 0) {
+      if (halfWidth > container.clientWidth * 0.5) {
         container.scrollLeft += (dt / 1000) * 52;
         if (container.scrollLeft >= halfWidth) {
           container.scrollLeft -= halfWidth;
@@ -233,7 +231,7 @@ export function CertificatesSection({
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [viewMode, reducedMotion, isPaused, isDragging, filteredCertificates.length]);
+  }, [canMarqueeScroll, reducedMotion, isPaused, isDragging]);
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -268,40 +266,48 @@ export function CertificatesSection({
 
   const wasDragged = () => dragState.current.moved;
 
-  const handleOpenLightbox = (cert: Certificate) => {
-    const idx = lightboxItems.findIndex((item) => item.id === cert.id);
+  const handleOpenModal = (cert: Certificate) => {
+    const idx = certificates.findIndex((item) => item.id === cert.id);
     if (idx >= 0) {
-      setLightboxCertIndex(idx);
+      setModalIndex(idx);
     }
   };
 
   const nudge = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: dir * 350, behavior: 'smooth' });
   };
 
   return (
     <section id="certificates" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
-          <SectionHeader
-            eyebrow={strings.eyebrow}
-            title={strings.title}
-            subtitle={strings.subtitle}
-          />
+          <div>
+            <SectionHeader
+              eyebrow={strings.eyebrow}
+              title={strings.title}
+              subtitle={strings.subtitle}
+            />
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] backdrop-blur-md px-3.5 py-1.5 font-mono text-xs text-[#A1A1A1]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#FF5A1F]" />
+              <span>
+                <strong className="text-white">{certificates.length}</strong> Sertifikat Resmi Terkumpul
+              </span>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 lg:mb-14">
             <div
               role="group"
               aria-label="Mode tampilan sertifikat"
-              className="inline-flex rounded-full border border-white/15 bg-[#111111] p-1"
+              className="inline-flex rounded-full border border-white/15 bg-[#111111]/85 backdrop-blur-md p-1"
             >
               <button
                 type="button"
                 onClick={() => setViewMode('marquee')}
                 aria-pressed={viewMode === 'marquee'}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                   viewMode === 'marquee'
-                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold'
+                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
                     : 'text-[#A1A1A1] hover:text-white'
                 }`}
               >
@@ -312,9 +318,9 @@ export function CertificatesSection({
                 type="button"
                 onClick={() => setViewMode('grid')}
                 aria-pressed={viewMode === 'grid'}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold'
+                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
                     : 'text-[#A1A1A1] hover:text-white'
                 }`}
               >
@@ -327,7 +333,7 @@ export function CertificatesSection({
               href={profile.dicodingProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.03] px-4 py-2 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <span>{strings.visitProfile}</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -343,10 +349,10 @@ export function CertificatesSection({
               role="tab"
               aria-selected={selectedCategory === 'ALL'}
               onClick={() => setSelectedCategory('ALL')}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+              className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                 selectedCategory === 'ALL'
-                  ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold'
-                  : 'bg-[#111111] border-white/15 text-[#A1A1A1] hover:text-white'
+                  ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                  : 'bg-[#111111]/80 border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
               }`}
             >
               {strings.allFilter} ({certificates.length})
@@ -361,10 +367,10 @@ export function CertificatesSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
                     active
-                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold'
-                      : 'bg-[#111111] border-white/15 text-[#A1A1A1] hover:text-white'
+                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                      : 'bg-[#111111]/80 border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
                   }`}
                 >
                   {cat} ({count})
@@ -373,7 +379,7 @@ export function CertificatesSection({
             })}
           </div>
 
-          {viewMode === 'marquee' && (
+          {canMarqueeScroll && (
             <div className="flex items-center gap-2.5">
               <span className="hidden sm:inline font-mono text-[11px] tracking-widest text-[#A1A1A1]">
                 {strings.dragHint}
@@ -382,7 +388,7 @@ export function CertificatesSection({
                 type="button"
                 onClick={() => nudge(-1)}
                 aria-label="Geser sertifikat ke kiri"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111]/85 text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -390,7 +396,7 @@ export function CertificatesSection({
                 type="button"
                 onClick={() => nudge(1)}
                 aria-label="Geser sertifikat ke kanan"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111111]/85 text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -399,7 +405,7 @@ export function CertificatesSection({
         </div>
 
         {/* Marquee Carousel vs Grid */}
-        {viewMode === 'marquee' ? (
+        {canMarqueeScroll ? (
           <div
             ref={trackRef}
             data-cursor="drag"
@@ -419,11 +425,11 @@ export function CertificatesSection({
             }`}
           >
             {marqueeItems.map((cert, index) => (
-              <div key={`${cert.id}-${index}`} className="w-[290px] sm:w-[340px] shrink-0">
+              <div key={`${cert.id}-${index}`} className="w-[300px] sm:w-[350px] shrink-0">
                 <CertificateCard
                   cert={cert}
                   onGuardClick={wasDragged}
-                  onOpenLightbox={handleOpenLightbox}
+                  onPreview={handleOpenModal}
                 />
               </div>
             ))}
@@ -435,12 +441,12 @@ export function CertificatesSection({
                 key={cert.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
               >
                 <CertificateCard
                   cert={cert}
-                  onOpenLightbox={handleOpenLightbox}
+                  onPreview={handleOpenModal}
                 />
               </motion.div>
             ))}
@@ -448,13 +454,12 @@ export function CertificatesSection({
         )}
       </div>
 
-      {/* Lightbox fullscreen untuk sertifikat tanpa URL eksternal */}
-      <GalleryLightbox
-        items={lightboxItems}
-        activeIndex={lightboxCertIndex}
-        onClose={() => setLightboxCertIndex(null)}
-        onChangeIndex={setLightboxCertIndex}
-        strings={lightboxStrings}
+      {/* Professional Certificate Preview Modal */}
+      <CertificateModal
+        certificates={certificates}
+        activeIndex={modalIndex}
+        onClose={() => setModalIndex(null)}
+        onChangeIndex={setModalIndex}
       />
     </section>
   );

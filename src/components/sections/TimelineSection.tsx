@@ -14,7 +14,7 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const nudge = (dir: -1 | 1) => {
-    scrollRef.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    scrollRef.current?.scrollBy({ left: dir * 350, behavior: 'smooth' });
   };
 
   return (
@@ -32,7 +32,7 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
               type="button"
               onClick={() => nudge(-1)}
               aria-label="Geser linimasa ke kiri"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -40,14 +40,14 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
               type="button"
               onClick={() => nudge(1)}
               aria-label="Geser linimasa ke kanan"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111111] text-white hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Horizontal Timeline Track */}
+        {/* Horizontal Glassmorphic Timeline Track */}
         <div
           ref={scrollRef}
           data-cursor="drag"
@@ -58,22 +58,22 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
               key={item.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="w-[290px] sm:w-[340px] shrink-0 snap-start rounded-3xl border border-white/12 bg-[#111111] p-6 flex flex-col justify-between hover:border-[#FF5A1F]/60 transition-colors"
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.24) }}
+              className="glass-panel glass-card-hover group relative w-[290px] sm:w-[340px] shrink-0 snap-start rounded-3xl p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-5">
                   <span className="font-editorial text-4xl text-[#FF5A1F]">
                     {item.year}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#161616] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white">
                     <StarSpark size={10} />
                     {item.type}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white leading-snug mb-2">
+                <h3 className="text-lg font-bold text-white leading-snug mb-2 group-hover:text-[#FF5A1F] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm text-[#A1A1A1] leading-relaxed">
@@ -81,8 +81,9 @@ export function TimelineSection({ strings }: TimelineSectionProps) {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-white/40 uppercase">
-                MILESTONE // 0{idx + 1}
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-white/45 uppercase">
+                <span>MILESTONE // 0{idx + 1}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F]/60 group-hover:bg-[#FF5A1F] transition-colors" />
               </div>
             </motion.article>
           ))}

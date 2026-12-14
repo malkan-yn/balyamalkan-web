@@ -46,12 +46,31 @@ body {
 
 .text-stroke-white {
   color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.45);
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.48);
 }
 
 .text-stroke-orange {
   color: transparent;
   -webkit-text-stroke: 1.25px var(--accent-orange);
+}
+
+/* Dark premium glassmorphism cards */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(22, 22, 22, 0.82) 0%, rgba(12, 12, 12, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-hover {
+  transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(255, 90, 31, 0.55);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 28px rgba(255, 90, 31, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* Architectural grid & noise texture */
@@ -89,6 +108,8 @@ body {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

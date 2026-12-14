@@ -3,11 +3,21 @@ import type { Certificate } from '../types';
 /**
  * SUMBER DATA TUNGGAL SERTIFIKAT
  * ------------------------------
- * Diurutkan dari terbaru ke terlama (sertifikat tanpa tanggal diletakkan di akhir).
- * Gambar sertifikat ditempatkan di public/images/certs/ (sertifikat-1.webp dst),
- * atau menggunakan aset gambar yang sudah tersedia di public/images/.
+ * Diurutkan dari terbaru ke terlama.
  */
 export const certificates: Certificate[] = [
+  {
+    id: 'cert-dicoding-industri',
+    title: 'Sertifikat Industri — Junior Front-End Engineer',
+    issuer: 'Dicoding Indonesia',
+    level: 'Sangat Kompeten',
+    category: 'Web',
+    issuedAt: '07 Oktober 2026',
+    expiresAt: '07 Oktober 2029',
+    credentialId: 'DCD-SMK/2026/X/036',
+    image: '/images/certs/sertifikat-4.jpg',
+    url: 'https://drive.google.com/file/d/1qubuoe3pbQkt2cE_C3rlMud8Dc0kiMPt/view',
+  },
   {
     id: 'cert-dicoding-frontend',
     title: 'Belajar Membuat Front-End Web untuk Pemula',
@@ -17,7 +27,7 @@ export const certificates: Certificate[] = [
     issuedAt: '27 September 2026',
     expiresAt: '27 September 2029',
     credentialId: 'ERZR72VVMZYV',
-    image: '/images/certs/sertifikat-1.webp',
+    image: '/images/certs/sertifikat-1.jpg',
     url: 'https://www.dicoding.com/certificates/ERZR72VVMZYV',
   },
   {
@@ -29,7 +39,7 @@ export const certificates: Certificate[] = [
     issuedAt: '27 September 2026',
     expiresAt: '27 September 2029',
     credentialId: '2VX3V5774PYQ',
-    image: '/images/certs/sertifikat-2.webp',
+    image: '/images/certs/sertifikat-2.jpg',
     url: 'https://www.dicoding.com/certificates/2VX3V5774PYQ',
   },
   {
@@ -50,28 +60,18 @@ export const certificates: Certificate[] = [
     issuedAt: '31 Agustus 2026',
     expiresAt: '31 Agustus 2029',
     credentialId: '81P2K8KYOXOY',
-    image: '/images/certs/sertifikat-3.webp',
+    image: '/images/certs/sertifikat-3.jpg',
     url: 'https://www.dicoding.com/certificates/81P2K8KYOXOY',
   },
   {
-    id: 'cert-gdrive',
-    // TODO: isi judul, penerbit, tanggal, dan kategori asli sertifikat Google Drive
-    title: '[TODO: ISI JUDUL]',
-    issuer: '[TODO]',
-    category: '[TODO]',
-    issuedAt: '[TODO]',
-    image: '/images/certs/sertifikat-4.webp',
-    url: 'https://drive.google.com/file/d/1qubuoe3pbQkt2cE_C3rlMud8Dc0kiMPt/view',
-  },
-  {
     id: 'cert-bakaran',
-    // TODO: isi judul, tanggal, dan kategori asli sertifikat Bakaran Project
-    title: '[TODO: ISI JUDUL]',
+    title: 'CodeXcelleration — The IT Software Training Program',
     issuer: 'Bakaran Project',
-    category: '[TODO]',
-    issuedAt: '[TODO]',
+    level: 'Level Init',
+    category: 'Software',
+    issuedAt: '07 Februari 2026',
     credentialId: 'BP/CX/IS/005',
-    image: '/images/certs/sertifikat-5.webp',
+    image: '/images/certs/sertifikat-5.jpg',
     url: 'https://certificate.bakaranproject.com?certification_code=BP/CX/IS/005',
   },
 ];

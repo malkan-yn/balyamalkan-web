@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown } from 'lucide-react';
@@ -13,10 +14,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   strings: UIStrings['hero'];
+  ready?: boolean;
 }
 
-export function HeroSection({ strings }: HeroSectionProps) {
+export function HeroSection({ strings, ready = true }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const auraWrapRef = useRef<HTMLDivElement>(null);
+  const textWrapRef = useRef<HTMLDivElement>(null);
   const cutoutWrapRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
@@ -35,6 +39,32 @@ export function HeroSection({ strings }: HeroSectionProps) {
           scrub: true,
         },
       });
+
+      if (textWrapRef.current) {
+        gsap.to(textWrapRef.current, {
+          yPercent: -3,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      if (auraWrapRef.current) {
+        gsap.to(auraWrapRef.current, {
+          yPercent: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -57,8 +87,13 @@ export function HeroSection({ strings }: HeroSectionProps) {
       className="relative min-h-screen flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 overflow-hidden"
     >
       {/* Top Meta Bar */}
-      <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 z-30">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111111]/90 px-4 py-2 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-white">
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: -12 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl w-full px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 z-30"
+      >
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111111]/90 backdrop-blur-md px-4 py-2 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-white">
           <span className="h-2 w-2 rounded-full bg-[#FF5A1F]" />
           <span>{profile.chipLabel}</span>
         </div>
@@ -67,39 +102,90 @@ export function HeroSection({ strings }: HeroSectionProps) {
           <StarSpark size={14} />
           <span>{profile.domain}</span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Centered Layered Stage: Orange Glow (z-0) -> Giant Text (z-10) -> Real Cutout Photo (z-20) */}
       <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 my-auto flex flex-col items-center justify-center pt-5 sm:pt-3">
         <div className="relative w-full flex flex-col items-center justify-center min-h-[310px] sm:min-h-[400px] lg:min-h-[430px]">
-          {/* z-0: Subtle Orange Radial Aura + Ring Motif */}
+          {/* z-0: Subtle Orange Radial Aura + Slow Rotating Concentric Rings + Light Parallax */}
           <div
+            ref={auraWrapRef}
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 flex items-center justify-center z-0"
+            style={{
+              transform: reducedMotion
+                ? undefined
+                : `translate3d(${(mouseTilt.x * -0.45).toFixed(1)}px, ${(mouseTilt.y * -0.45).toFixed(1)}px, 0)`,
+              transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
           >
-            <div
+            {/* Drifting / Breathing Orange Ambient Glow */}
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : {
+                      scale: [1, 1.09, 0.96, 1],
+                      x: [-8, 12, -5, -8],
+                      y: [-6, 10, -4, -6],
+                      opacity: [0.85, 1, 0.82, 0.85],
+                    }
+              }
+              transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
               className="h-[240px] w-[240px] sm:h-[360px] sm:w-[360px] rounded-full blur-[105px]"
               style={{ background: 'rgba(255, 90, 31, 0.34)' }}
             />
-            <div className="absolute h-[210px] w-[210px] sm:h-[320px] sm:w-[320px] rounded-full border border-[#FF5A1F]/35" />
-            <div className="absolute h-[265px] w-[265px] sm:h-[390px] sm:w-[390px] rounded-full border border-white/10" />
+
+            {/* Inner Orange Circle — Very Slow Rotation */}
+            <motion.div
+              animate={reducedMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[210px] w-[210px] sm:h-[320px] sm:w-[320px] rounded-full border border-[#FF5A1F]/35"
+            >
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#FF5A1F]/70 shadow-[0_0_10px_#FF5A1F]" />
+            </motion.div>
+
+            {/* Outer Concentric Circle — Very Slow Reverse Rotation */}
+            <motion.div
+              animate={reducedMotion ? undefined : { rotate: -360 }}
+              transition={{ duration: 85, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-[265px] w-[265px] sm:h-[390px] sm:w-[390px] rounded-full border border-white/10"
+            >
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F]/45" />
+            </motion.div>
           </div>
 
           {/* z-10: Giant Editorial Typography BEHIND the cutout photo */}
-          <div className="relative z-10 w-full text-center select-none pointer-events-none mt-2 sm:mt-0">
+          <div
+            ref={textWrapRef}
+            className="relative z-10 w-full text-center select-none pointer-events-none mt-2 sm:mt-0"
+          >
             <h1 className="font-editorial text-[12.5vw] sm:text-[9.5vw] lg:text-[7.6rem] leading-[0.88] tracking-[-0.03em] uppercase">
               <span className="sr-only">Balya Malkan - </span>
               <span className="block text-white">
-                <SplitText text="SOFTWARE" immediate />
+                <SplitText text="SOFTWARE" mode="char" immediate={ready} delay={0.05} />
               </span>
-              <span className="block mt-1 sm:mt-2">
-                <span className="text-[#FF5A1F]">
-                  <SplitText text="&" immediate delay={0.14} />
-                </span>{' '}
-                <span className="text-stroke-white">
-                  <SplitText text="GAME DEV" immediate delay={0.2} />
-                </span>
-              </span>
+              <motion.span
+                initial={
+                  reducedMotion
+                    ? false
+                    : { clipPath: 'inset(0 100% 0 0)', opacity: 0.25 }
+                }
+                animate={
+                  ready
+                    ? { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
+                    : { clipPath: 'inset(0 100% 0 0)', opacity: 0.25 }
+                }
+                transition={{
+                  duration: 0.85,
+                  delay: 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="block mt-1 sm:mt-2"
+              >
+                <span className="text-[#FF5A1F]">&amp;</span>{' '}
+                <span className="text-stroke-white">GAME DEV</span>
+              </motion.span>
             </h1>
           </div>
 
@@ -117,13 +203,43 @@ export function HeroSection({ strings }: HeroSectionProps) {
                 transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
-              <img
-                src="/images/hero-cutout.png"
-                alt="Balya Malkan — Software & Game Developer"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-auto object-contain select-none drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]"
-              />
+              <motion.div
+                initial={
+                  reducedMotion
+                    ? false
+                    : {
+                        clipPath: 'inset(100% 0% 0% 0%)',
+                        opacity: 0.2,
+                        scale: 1.05,
+                      }
+                }
+                animate={
+                  ready
+                    ? {
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                        opacity: 1,
+                        scale: 1,
+                      }
+                    : {
+                        clipPath: 'inset(100% 0% 0% 0%)',
+                        opacity: 0.2,
+                        scale: 1.05,
+                      }
+                }
+                transition={{
+                  duration: 0.95,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <img
+                  src="/images/hero-cutout.png"
+                  alt="Balya Malkan — Software & Game Developer"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-auto object-contain select-none drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]"
+                />
+              </motion.div>
             </div>
 
             {/* Smooth fade into #0A0A0A base so bottom leg edge melts cleanly */}
@@ -135,7 +251,12 @@ export function HeroSection({ strings }: HeroSectionProps) {
         </div>
 
         {/* z-30: Name + Summary + CTAs */}
-        <div className="relative z-30 mt-2 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4 border-t border-white/10">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-30 mt-2 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4 border-t border-white/10"
+        >
           <div className="lg:col-span-7 space-y-2.5 text-center lg:text-left">
             <div className="inline-flex items-center gap-3">
               <RingsMark size={24} />
@@ -159,11 +280,16 @@ export function HeroSection({ strings }: HeroSectionProps) {
               {strings.ctaContact}
             </MagneticButton>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 pt-6 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#A1A1A1] z-30">
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl w-full px-4 sm:px-6 pt-6 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#A1A1A1] z-30"
+      >
         <span>PURWOKERTO, JAWA TENGAH</span>
         <a
           href="#about"
@@ -172,7 +298,7 @@ export function HeroSection({ strings }: HeroSectionProps) {
           <span>Gulir ke Bawah</span>
           <ArrowDown className="h-3.5 w-3.5 text-[#FF5A1F] animate-bounce" />
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 }

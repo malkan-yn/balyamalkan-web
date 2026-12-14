@@ -1,8 +1,11 @@
 import { useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Award,
+  Check,
   CheckCircle2,
+  Copy,
   Github,
   Instagram,
   Mail,
@@ -31,10 +34,22 @@ export function ContactSection({ strings }: ContactSectionProps) {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+
+  const handleCopyEmail = async () => {
+    if (!navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // Clipboard might be restricted
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -121,7 +136,13 @@ export function ContactSection({ strings }: ContactSectionProps) {
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.45 }}
+          className="mb-12"
+        >
           <div className="flex items-center gap-2.5 mb-3">
             <StarSpark size={14} />
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF5A1F]">
@@ -137,21 +158,48 @@ export function ContactSection({ strings }: ContactSectionProps) {
             {strings.subtitle}
           </p>
 
-          <a
-            href={`mailto:${profile.email}`}
-            data-cursor="view"
-            className="group mt-6 inline-flex flex-wrap items-center gap-3 text-xl sm:text-3xl font-bold text-white hover:text-[#FF5A1F] transition-colors break-all"
-          >
-            <Mail className="h-6 w-6 text-[#FF5A1F] shrink-0" />
-            <span className="underline decoration-white/25 underline-offset-8 group-hover:decoration-[#FF5A1F]">
-              {profile.email}
-            </span>
-            <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </a>
-        </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              data-cursor="view"
+              className="group inline-flex flex-wrap items-center gap-3 text-xl sm:text-3xl font-bold text-white hover:text-[#FF5A1F] transition-colors break-all"
+            >
+              <Mail className="h-6 w-6 text-[#FF5A1F] shrink-0" />
+              <span className="underline decoration-white/25 underline-offset-8 group-hover:decoration-[#FF5A1F]">
+                {profile.email}
+              </span>
+              <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Salin alamat email"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#A1A1A1] transition-colors hover:border-[#FF5A1F] hover:text-white"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#FF5A1F]" />
+                  <span className="text-[#FF5A1F]">Tersalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Salin</span>
+                </>
+              )}
+            </button>
+          </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 rounded-3xl border border-white/12 bg-[#111111] p-6 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className="glass-panel lg:col-span-7 rounded-3xl p-6 sm:p-8"
+          >
             <h3 className="font-editorial text-2xl sm:text-3xl text-white mb-6">
               {strings.formTitle}
             </h3>
@@ -172,7 +220,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={strings.namePlaceholder}
-                    className="w-full rounded-2xl border border-white/15 bg-[#161616] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5A1F]"
+                    className="w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#FF5A1F] focus:bg-white/[0.06]"
                   />
                 </div>
                 <div>
@@ -189,7 +237,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={strings.emailPlaceholder}
-                    className="w-full rounded-2xl border border-white/15 bg-[#161616] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5A1F]"
+                    className="w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#FF5A1F] focus:bg-white/[0.06]"
                   />
                 </div>
               </div>
@@ -207,7 +255,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={strings.subjectPlaceholder}
-                  className="w-full rounded-2xl border border-white/15 bg-[#161616] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5A1F]"
+                  className="w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#FF5A1F] focus:bg-white/[0.06]"
                 />
               </div>
 
@@ -225,7 +273,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={strings.messagePlaceholder}
-                  className="w-full rounded-2xl border border-white/15 bg-[#161616] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5A1F] resize-y"
+                  className="w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#FF5A1F] focus:bg-white/[0.06] resize-y"
                 />
               </div>
 
@@ -243,9 +291,15 @@ export function ContactSection({ strings }: ContactSectionProps) {
                 {submitting ? strings.submittingButton : strings.submitButton}
               </MagneticButton>
             </form>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-5 rounded-3xl border border-white/12 bg-[#111111] p-6 sm:p-8 flex flex-col justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="glass-panel lg:col-span-5 rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
+          >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A1F] mb-5">
                 {strings.socialsLabel}
@@ -260,10 +314,10 @@ export function ContactSection({ strings }: ContactSectionProps) {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#161616] px-4 py-3.5 transition-colors hover:border-[#FF5A1F] hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
+                      className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition-all hover:border-[#FF5A1F] hover:bg-[#FF5A1F] hover:text-[#0A0A0A] hover:shadow-[0_0_24px_rgba(255,90,31,0.32)]"
                     >
                       <div className="flex items-center gap-3">
-                        <Icon className="h-4 w-4 text-[#FF5A1F] group-hover:text-[#0A0A0A]" />
+                        <Icon className="h-4 w-4 text-[#FF5A1F] group-hover:text-[#0A0A0A] transition-colors" />
                         <div>
                           <div className="text-sm font-bold text-white group-hover:text-[#0A0A0A]">
                             {social.label}
@@ -273,7 +327,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
                           </div>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-[#A1A1A1] group-hover:text-[#0A0A0A]" />
+                      <ArrowUpRight className="h-4 w-4 text-[#A1A1A1] group-hover:text-[#0A0A0A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   );
                 })}
@@ -283,7 +337,7 @@ export function ContactSection({ strings }: ContactSectionProps) {
             <div className="mt-6 pt-5 border-t border-white/10 font-mono text-xs text-[#A1A1A1]">
               {profile.school} &bull; {profile.location}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

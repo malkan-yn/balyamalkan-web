@@ -80,7 +80,7 @@ export function ProjectsSection({ strings }: ProjectsSectionProps) {
             >
               <TiltCard
                 cursorMode="view"
-                className="group h-full rounded-3xl border border-white/12 bg-[#111111] p-5 flex flex-col justify-between transition-colors hover:border-[#FF5A1F]"
+                className="glass-panel glass-card-hover group h-full rounded-3xl p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative overflow-hidden rounded-2xl aspect-[16/9.5] mb-5 border border-white/10 bg-[#161616]">

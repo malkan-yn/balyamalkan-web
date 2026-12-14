@@ -68,10 +68,10 @@ export function OrganizationsSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all ${
                     active
-                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold'
-                      : 'bg-[#111111] border-white/15 text-[#A1A1A1] hover:text-white'
+                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                      : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
                   }`}
                 >
                   {Icon && <Icon className="h-3.5 w-3.5" />}
@@ -86,18 +86,22 @@ export function OrganizationsSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Interactive Selector List */}
           <div className="lg:col-span-5 space-y-3">
-            {visibleList.map((item) => {
+            {visibleList.map((item, idx) => {
               const isSelected = item.id === activeItem.id;
               const Icon = catIcons[item.category];
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.32, delay: idx * 0.04 }}
                   onClick={() => setActiveId(item.id)}
-                  className={`w-full text-left rounded-2xl border p-4 sm:p-5 transition-all ${
+                  className={`relative w-full text-left rounded-2xl border p-4 sm:p-5 transition-all backdrop-blur-md ${
                     isSelected
-                      ? 'border-[#FF5A1F] bg-[#161616] shadow-[0_12px_36px_rgba(255,90,31,0.12)]'
-                      : 'border-white/10 bg-[#111111] hover:border-white/25'
+                      ? 'border-[#FF5A1F] bg-gradient-to-r from-[#FF5A1F]/12 via-[#161616]/90 to-[#111111]/90 shadow-[0_14px_36px_rgba(255,90,31,0.14)]'
+                      : 'border-white/10 bg-[#111111]/75 hover:border-white/25 hover:bg-white/[0.05]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -119,12 +123,12 @@ export function OrganizationsSection({
                   <div className="text-xs text-[#A1A1A1] mt-0.5">
                     {item.organization}
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
-          {/* Right Active Detail Showcase */}
+          {/* Right Active Glassmorphic Detail Showcase */}
           <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.article
@@ -133,9 +137,13 @@ export function OrganizationsSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.25 }}
-                className="rounded-3xl border border-white/12 bg-[#111111] p-5 sm:p-8"
+                className="glass-panel relative overflow-hidden rounded-3xl p-5 sm:p-8"
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#FF5A1F]/10 blur-[70px]"
+                />
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                   <div className="md:col-span-5">
                     <TiltCard
                       cursorMode="view"
@@ -156,7 +164,7 @@ export function OrganizationsSection({
                       <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A]">
                         {activeItem.badge}
                       </span>
-                      <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-[#A1A1A1]">
+                      <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-[#A1A1A1]">
                         {activeItem.period}
                       </span>
                     </div>
@@ -177,7 +185,7 @@ export function OrganizationsSection({
                     <ul className="space-y-2 pt-1">
                       {activeItem.highlights.map((point, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-sm text-white/90">
-                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F] shrink-0" />
+                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF5A1F] shrink-0 shadow-[0_0_8px_#FF5A1F]" />
                           <span>{point}</span>
                         </li>
                       ))}

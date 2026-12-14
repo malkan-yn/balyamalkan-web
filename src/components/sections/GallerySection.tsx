@@ -39,12 +39,12 @@ function GalleryThumbCard({
       layout
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
       onClick={onOpen}
       data-cursor={item.org === 'basket' ? 'basket' : 'view'}
       aria-label={`Perbesar foto: ${item.caption}`}
-      className={`group relative overflow-hidden rounded-3xl border border-white/12 bg-[#161616] text-left hover:border-[#FF5A1F] transition-colors ${
+      className={`glass-panel glass-card-hover group relative overflow-hidden rounded-3xl text-left ${
         item.featured ? 'sm:col-span-2 aspect-[16/10]' : 'aspect-[4/3]'
       }`}
     >
@@ -57,7 +57,7 @@ function GalleryThumbCard({
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition-all duration-500 group-hover:scale-105 ${
+        className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-105 ${
           loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'
         }`}
       />
@@ -66,13 +66,13 @@ function GalleryThumbCard({
         <span className="rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FF5A1F]">
           {item.label}
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 text-white opacity-80 group-hover:opacity-100 group-hover:border-[#FF5A1F]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 text-white opacity-85 transition-all group-hover:opacity-100 group-hover:border-[#FF5A1F] group-hover:bg-[#FF5A1F] group-hover:text-[#0A0A0A]">
           <Expand className="h-3.5 w-3.5" />
         </span>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/65 to-transparent">
-        <p className="text-xs sm:text-sm font-semibold text-white line-clamp-2">
+      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/70 to-transparent">
+        <p className="text-xs sm:text-sm font-semibold text-white line-clamp-2 group-hover:text-[#FF5A1F] transition-colors">
           {item.caption}
         </p>
         <p className="font-mono text-[11px] text-[#FF5A1F] mt-1">{item.date}</p>
@@ -122,10 +122,10 @@ export function GallerySection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onChangeFilter(tab.id)}
-                  className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all ${
                     active
-                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold'
-                      : 'bg-[#111111] border-white/15 text-[#A1A1A1] hover:text-white'
+                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                      : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
                   }`}
                 >
                   {tab.id === 'ALL' ? strings.allFilter : tab.label} ({count})

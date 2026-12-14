@@ -51,21 +51,30 @@ export function SkillsSection({ strings }: SkillsSectionProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveGroup(group)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider border transition-colors ${
+                  className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider border transition-colors ${
                     active
-                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold'
-                      : 'bg-[#111111] border-white/15 text-[#A1A1A1] hover:border-[#FF5A1F]/60 hover:text-white'
+                      ? 'border-[#FF5A1F] text-[#0A0A0A] font-bold'
+                      : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-[#FF5A1F]/60 hover:text-white'
                   }`}
                 >
-                  {Icon && <Icon className="h-3.5 w-3.5" />}
-                  <span>{group === 'ALL' ? 'Semua' : groupMeta[group].label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="skills-active-tab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#FF5A1F] shadow-[0_0_16px_rgba(255,90,31,0.32)]"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    {Icon && <Icon className="h-3.5 w-3.5" />}
+                    <span>{group === 'ALL' ? 'Semua' : groupMeta[group].label}</span>
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Bento Grid */}
+        {/* Glassmorphic Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {filteredSkills.map((skill, idx) => {
             const Icon = groupMeta[skill.group].icon;
@@ -77,29 +86,31 @@ export function SkillsSection({ strings }: SkillsSectionProps) {
                 layout
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.24) }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.24) }}
                 className={spanClass}
               >
-                <TiltCard className="h-full rounded-3xl border border-white/12 bg-[#111111] p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-[#FF5A1F]/55">
+                <TiltCard className="glass-panel glass-card-hover group h-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
                   <div className="flex items-start justify-between gap-4 mb-6">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#161616] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-[#FF5A1F]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-[#FF5A1F]">
                       <Icon className="h-3.5 w-3.5" />
                       {skill.group} // {skill.tag}
                     </span>
-                    <span className="font-mono text-xs text-white/30">
-                      0{idx + 1}
+                    <span className="font-mono text-xs text-white/30 group-hover:text-[#FF5A1F]/80 transition-colors">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-editorial text-2xl sm:text-3xl text-white mb-2">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-white mb-2 group-hover:text-[#FF5A1F] transition-colors">
                       {skill.name}
                     </h3>
                     <p className="text-sm leading-relaxed text-[#A1A1A1]">
                       {skill.description}
                     </p>
                   </div>
+
+                  <div className="mt-5 h-0.5 w-10 rounded-full bg-white/15 transition-all duration-300 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#FF5A1F] group-hover:to-transparent" />
                 </TiltCard>
               </motion.div>
             );

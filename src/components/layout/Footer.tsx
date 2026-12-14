@@ -40,7 +40,7 @@ function BasketballMiniGame({ strings }: { strings: UIStrings['footer'] }) {
   return (
     <div
       data-cursor="basket"
-      className="mb-8 rounded-3xl border border-[#FF5A1F]/40 bg-[#111111] p-5 sm:p-6"
+      className="glass-panel mb-8 rounded-3xl border-[#FF5A1F]/40 p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <p className="font-mono text-xs uppercase tracking-widest text-[#FF5A1F]">

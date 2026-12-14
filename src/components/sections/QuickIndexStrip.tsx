@@ -22,14 +22,14 @@ const quickItems = [
 
 export function QuickIndexStrip() {
   return (
-    <div className="border-y border-white/10 bg-[#111111]/80 py-3.5">
+    <div className="border-y border-white/10 bg-[#0D0D0D]/80 backdrop-blur-xl py-3.5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <StarSpark size={14} className="shrink-0" />
         {quickItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#161616] px-3.5 py-1.5 font-mono text-xs text-[#A1A1A1] transition-colors hover:border-[#FF5A1F] hover:text-white"
+            className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] backdrop-blur-md px-3.5 py-1.5 font-mono text-xs text-[#A1A1A1] transition-all hover:border-[#FF5A1F]/70 hover:bg-[#FF5A1F]/10 hover:text-white"
           >
             <span className="text-[#FF5A1F] font-bold">{item.code}</span>
             <span>{item.label}</span>

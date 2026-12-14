@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { translations } from './i18n/translations';
 import { profile } from './data/profile';
 import type { GalleryCategory, Locale } from './types';
@@ -27,11 +27,24 @@ export function App() {
 
   const reducedMotion = useReducedMotion();
   const [bootFinished, setBootFinished] = useState(false);
+  const [heroReady, setHeroReady] = useState(reducedMotion);
   const [galleryFilter, setGalleryFilter] = useState<'ALL' | GalleryCategory>('ALL');
 
   useLenisGsap(reducedMotion);
 
+  // Safety guarantee so Hero is always revealed quickly even if assets stall
+  useEffect(() => {
+    if (heroReady) return;
+    const safety = window.setTimeout(() => setHeroReady(true), 1300);
+    return () => window.clearTimeout(safety);
+  }, [heroReady]);
+
+  const handleStartReveal = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
   const handleBootDone = useCallback(() => {
+    setHeroReady(true);
     setBootFinished(true);
   }, []);
 
@@ -52,14 +65,20 @@ export function App() {
         {t.skipToContent}
       </a>
 
-      {!bootFinished && <BootCurtain strings={t.boot} onDone={handleBootDone} />}
+      {!bootFinished && (
+        <BootCurtain
+          strings={t.boot}
+          onStartReveal={handleStartReveal}
+          onDone={handleBootDone}
+        />
+      )}
 
       <EditorialBackground />
       <CustomCursor />
-      <Navbar strings={t.nav} />
+      <Navbar strings={t.nav} ready={heroReady} />
 
       <main id="main-content" className="flex-1">
-        <HeroSection strings={t.hero} />
+        <HeroSection strings={t.hero} ready={heroReady} />
         <QuickIndexStrip />
         <AboutSection strings={t.about} />
         <SkillsSection strings={t.skills} />
