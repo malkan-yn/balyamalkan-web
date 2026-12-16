@@ -54,6 +54,33 @@ body {
   -webkit-text-stroke: 1.25px var(--accent-orange);
 }
 
+@keyframes shimmerGradientText {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(
+    110deg,
+    #ffffff 10%,
+    #ff5a1f 42%,
+    #ffa066 60%,
+    #ffffff 92%
+  );
+  background-size: 240% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerGradientText 5s ease-in-out infinite;
+}
+
 /* Dark premium glassmorphism surfaces */
 .glass-panel {
   background: linear-gradient(

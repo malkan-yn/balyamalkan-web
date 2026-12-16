@@ -39,8 +39,14 @@ function CertificateCard({
   return (
     <TiltCard
       cursorMode="view"
-      className="glass-panel glass-card-hover group h-full rounded-3xl p-4 flex flex-col justify-between"
+      className="glass-panel glass-card-hover group relative h-full rounded-3xl p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5"
     >
+      {/* Top metallic glow hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-6 h-px bg-gradient-to-r from-transparent via-[#FF5A1F]/45 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
+      />
+
       {/* Interactive Preview Trigger */}
       <button
         type="button"
@@ -80,46 +86,46 @@ function CertificateCard({
               decoding="async"
               draggable={false}
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}
 
           {/* Subtle vignette for top pills */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/70 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/75 to-transparent"
           />
 
           <div className="absolute top-3 left-3 flex items-center gap-2">
-            <span className="rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+            <span className="rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white">
               {cert.category}
             </span>
           </div>
 
           {cert.level && (
             <div className="absolute top-3 right-3">
-              <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] shadow-sm">
+              <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-sans text-[10px] font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-sm">
                 {cert.level}
               </span>
             </div>
           )}
 
           {/* Hover Preview Pill */}
-          <div className="pointer-events-none absolute bottom-3 right-3 opacity-90 sm:opacity-0 sm:translate-y-1 transition-all duration-200 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white shadow-lg">
+          <div className="pointer-events-none absolute bottom-3 right-3 opacity-90 sm:opacity-0 sm:translate-y-1.5 transition-all duration-250 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/70 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
               <Expand className="h-3 w-3 text-[#FF5A1F]" />
               <span>Buka Pratinjau</span>
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FF5A1F] mb-2">
+        <div className="flex items-center justify-between gap-2 font-sans text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F] mb-2">
           <span className="inline-flex items-center gap-1.5 truncate">
             <Award className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{cert.issuer}</span>
           </span>
           {cert.credentialId && (
-            <span className="text-[10px] text-[#A1A1A1] truncate max-w-[130px]">
+            <span className="font-mono text-[10px] font-medium text-[#A1A1A1] truncate max-w-[130px]">
               #{cert.credentialId}
             </span>
           )}
@@ -148,7 +154,7 @@ function CertificateCard({
               }
             }}
             aria-label={`Verifikasi sertifikat ${cert.title} di tab baru`}
-            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/50 bg-[#FF5A1F]/12 px-3 py-1 text-[11px] font-semibold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/50 bg-[#FF5A1F]/12 px-3 py-1 font-sans text-[11px] font-bold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
           >
             <span>Verifikasi</span>
             <ExternalLink className="h-3 w-3" />
@@ -161,7 +167,7 @@ function CertificateCard({
               onPreview(cert);
             }}
             aria-label={`Lihat sertifikat ${cert.title}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-1 font-sans text-[11px] font-bold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
           >
             <span>Lihat</span>
             <Expand className="h-3 w-3" />
@@ -174,7 +180,8 @@ function CertificateCard({
 
 export function CertificatesSection({ strings }: CertificatesSectionProps) {
   const reducedMotion = useReducedMotion();
-  const [viewMode, setViewMode] = useState<'grid' | 'marquee'>('grid');
+  // Default langsung animasi runway carousel tanpa harus diklik
+  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -219,7 +226,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
 
       const halfWidth = container.scrollWidth / 2;
       if (halfWidth > container.clientWidth * 0.5) {
-        container.scrollLeft += (dt / 1000) * 52;
+        container.scrollLeft += (dt / 1000) * 46;
         if (container.scrollLeft >= halfWidth) {
           container.scrollLeft -= halfWidth;
         }
@@ -272,7 +279,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
   };
 
   const nudge = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 350, behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
   };
 
   return (
@@ -285,8 +292,8 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               title={strings.title}
               subtitle={strings.subtitle}
             />
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 backdrop-blur-md px-4 py-1.5 font-mono text-xs text-white">
-              <ShieldCheck className="h-4 w-4 text-[#FF5A1F]" />
+            <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 backdrop-blur-md px-4 py-1.5 font-sans text-xs font-medium text-white">
+              <ShieldCheck className="h-4 w-4 text-[#FF5A1F] shrink-0" />
               <span>
                 <strong className="text-[#FF5A1F]">{certificates.length}</strong> Sertifikat Resmi &amp; Terverifikasi — Klik kartu untuk pratinjau penuh
               </span>
@@ -301,29 +308,29 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
             >
               <button
                 type="button"
-                onClick={() => setViewMode('grid')}
-                aria-pressed={viewMode === 'grid'}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
-                  viewMode === 'grid'
-                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
-                    : 'text-[#A1A1A1] hover:text-white'
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span>{strings.modeGrid}</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => setViewMode('marquee')}
                 aria-pressed={viewMode === 'marquee'}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-all ${
                   viewMode === 'marquee'
-                    ? 'bg-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.35)]'
+                    ? 'bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_0_16px_rgba(255,90,31,0.35)]'
                     : 'text-[#A1A1A1] hover:text-white'
                 }`}
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>{strings.modeCarousel}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-all ${
+                  viewMode === 'grid'
+                    ? 'bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_0_16px_rgba(255,90,31,0.35)]'
+                    : 'text-[#A1A1A1] hover:text-white'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>{strings.modeGrid}</span>
               </button>
             </div>
 
@@ -331,7 +338,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               href={profile.dicodingProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.03] px-4 py-2 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.03] px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
             >
               <span>{strings.visitProfile}</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -347,9 +354,9 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
               role="tab"
               aria-selected={selectedCategory === 'ALL'}
               onClick={() => setSelectedCategory('ALL')}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+              className={`rounded-full border px-4 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-all ${
                 selectedCategory === 'ALL'
-                  ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                  ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] shadow-[0_0_16px_rgba(255,90,31,0.3)]'
                   : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
               }`}
             >
@@ -365,9 +372,9 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+                  className={`rounded-full border px-4 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-all ${
                     active
-                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] font-bold shadow-[0_0_16px_rgba(255,90,31,0.3)]'
+                      ? 'bg-[#FF5A1F] border-[#FF5A1F] text-[#0A0A0A] shadow-[0_0_16px_rgba(255,90,31,0.3)]'
                       : 'bg-white/[0.03] border-white/15 text-[#A1A1A1] hover:border-white/30 hover:text-white'
                   }`}
                 >
@@ -379,8 +386,9 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
 
           {canMarqueeScroll && (
             <div className="flex items-center gap-2.5">
-              <span className="hidden sm:inline font-mono text-[11px] tracking-widest text-[#A1A1A1]">
-                {strings.dragHint}
+              <span className="hidden sm:inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-wider text-[#A1A1A1]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F] animate-pulse" />
+                {isPaused ? 'Dijeda saat hover' : strings.dragHint}
               </span>
               <button
                 type="button"
@@ -402,36 +410,50 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
           )}
         </div>
 
-        {/* Showcase Grid vs Marquee Carousel */}
+        {/* Luxury Auto-Gliding Showcase Runway vs Grid */}
         {canMarqueeScroll ? (
-          <div
-            ref={trackRef}
-            data-cursor="drag"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => {
-              setIsPaused(false);
-              handlePointerEnd();
-            }}
-            onFocusCapture={() => setIsPaused(true)}
-            onBlurCapture={() => setIsPaused(false)}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerEnd}
-            onPointerCancel={handlePointerEnd}
-            className={`flex gap-5 overflow-x-auto pb-4 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
           >
-            {marqueeItems.map((cert, index) => (
-              <div key={`${cert.id}-${index}`} className="w-[300px] sm:w-[350px] shrink-0">
-                <CertificateCard
-                  cert={cert}
-                  onGuardClick={wasDragged}
-                  onPreview={handleOpenModal}
-                />
-              </div>
-            ))}
-          </div>
+            {/* Ambient subtle glow underneath runway */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-4 top-1/2 -translate-y-1/2 h-40 rounded-full bg-[#FF5A1F]/10 blur-[90px]"
+            />
+
+            <div
+              ref={trackRef}
+              data-cursor="drag"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => {
+                setIsPaused(false);
+                handlePointerEnd();
+              }}
+              onFocusCapture={() => setIsPaused(true)}
+              onBlurCapture={() => setIsPaused(false)}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+              className={`relative flex gap-6 overflow-x-auto py-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] ${
+                isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+            >
+              {marqueeItems.map((cert, index) => (
+                <div key={`${cert.id}-${index}`} className="w-[300px] sm:w-[360px] shrink-0">
+                  <CertificateCard
+                    cert={cert}
+                    onGuardClick={wasDragged}
+                    onPreview={handleOpenModal}
+                  />
+                </div>
+              ))}
+            </div>
+          </motion.div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCertificates.map((cert, idx) => (

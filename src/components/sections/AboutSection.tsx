@@ -6,7 +6,9 @@ import { certificates } from '../../data/certificates';
 import { projects } from '../../data/projects';
 import type { UIStrings } from '../../i18n/translations';
 import { AnimatedCounter } from '../ui/AnimatedCounter';
+import { SplitText } from '../ui/SplitText';
 import { TiltCard } from '../ui/TiltCard';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface AboutSectionProps {
   strings: UIStrings['about'];
@@ -20,6 +22,7 @@ const tabIcons: Record<string, typeof Code2> = {
 };
 
 export function AboutSection({ strings }: AboutSectionProps) {
+  const reducedMotion = useReducedMotion();
   const [activeTabId, setActiveTabId] = useState(profile.aboutTabs[0].id);
   const activeTab =
     profile.aboutTabs.find((tab) => tab.id === activeTabId) ?? profile.aboutTabs[0];
@@ -132,8 +135,38 @@ export function AboutSection({ strings }: AboutSectionProps) {
                   {strings.eyebrow}
                 </p>
               </div>
-              <h2 className="font-editorial text-3xl sm:text-5xl text-white">
-                {strings.title}
+              <h2
+                aria-label={strings.title}
+                className="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white"
+              >
+                <span className="block">
+                  <SplitText text="The Person" />
+                </span>
+                <span className="block mt-1">
+                  <span style={{ fontFamily: '"Instrument Serif", Georgia, serif' }} className="italic font-normal text-[1.12em] tracking-normal text-white/90 mr-2.5">
+                    <SplitText text="Behind the" delay={0.12} />
+                  </span>
+                  <span className="relative inline-block">
+                    <motion.span
+                      initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="inline-block text-gradient-animated"
+                    >
+                      Code
+                    </motion.span>
+                    <motion.span
+                      aria-hidden="true"
+                      initial={reducedMotion ? false : { scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ transformOrigin: 'left center' }}
+                      className="block h-[3px] w-full rounded-full bg-gradient-to-r from-[#FF5A1F] via-[#FF8A3D] to-transparent mt-0.5 shadow-[0_0_12px_rgba(255,90,31,0.6)]"
+                    />
+                  </span>
+                </span>
               </h2>
             </div>
 

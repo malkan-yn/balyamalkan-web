@@ -3,7 +3,7 @@ import type { Certificate } from '../types';
 /**
  * SUMBER DATA TUNGGAL SERTIFIKAT
  * ------------------------------
- * Urutan: CodeXcelleration, Sertifikat Industri, Skillva, Dicoding 1-3, Ketua Basket.
+ * Urutan: CodeXcelleration, Sertifikat Industri, Skillva, Purwadhika, Dicoding 1-5, Ketua Basket, Anggota Perkap PMR.
  */
 export const certificates: Certificate[] = [
   {
@@ -39,6 +39,41 @@ export const certificates: Certificate[] = [
     credentialId: 'SKV-635BEB42C193',
     image: '/images/certs/sertifikat-6.jpg',
     url: 'https://skillva.my.id/certificates/SKV-635BEB42C193',
+  },
+  {
+    id: 'cert-purwadhika-fs',
+    title: 'Full Stack Software Development',
+    issuer: 'Purwadhika',
+    level: 'Tersertifikasi',
+    category: 'Software',
+    issuedAt: '16 Desember 2026',
+    credentialId: 'PWDK-ITFSSDFC-261216-0000005',
+    image: '/images/certs/sertifikat-purwadhika.png',
+    url: 'https://purwadhika.com/verify-certificate/PWDK-ITFSSDFC-261216-0000005',
+  },
+  {
+    id: 'cert-dicoding-c',
+    title: 'Pemrograman Bahasa C',
+    issuer: 'Dicoding Indonesia',
+    level: 'Bahasa C',
+    category: 'Software',
+    issuedAt: '16 Desember 2026',
+    expiresAt: '16 Desember 2029',
+    credentialId: '1OP87JQK1ZQK',
+    image: '/images/certs/sertifikat-dicoding-c.jpg',
+    url: 'https://www.dicoding.com/certificates/1OP87JQK1ZQK',
+  },
+  {
+    id: 'cert-dicoding-java',
+    title: 'Pemrograman Java',
+    issuer: 'Dicoding Indonesia',
+    level: 'Java',
+    category: 'Software',
+    issuedAt: '16 Desember 2026',
+    expiresAt: '16 Desember 2029',
+    credentialId: 'MEPJM289JP3V',
+    image: '/images/certs/sertifikat-dicoding-java.jpg',
+    url: 'https://www.dicoding.com/certificates/MEPJM289JP3V',
   },
   {
     id: 'cert-dicoding-frontend',
@@ -84,5 +119,14 @@ export const certificates: Certificate[] = [
     issuedAt: '07 September 2026',
     credentialId: '400.3.8/0972-011/2026',
     image: '/images/organisasi/basket/basket-sertifikat.jpg',
+  },
+  {
+    id: 'cert-pmr-perkap',
+    title: 'Sertifikat Anggota Perkap PMR Wira SMKN 1 Purwokerto (2025/2026)',
+    issuer: 'SMK Negeri 1 Purwokerto',
+    category: 'Organisasi',
+    issuedAt: '07 September 2026',
+    credentialId: '400.3.8/0972-007/2026',
+    image: '/images/certs/sertifikat-pmr.jpg',
   },
 ];

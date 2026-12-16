@@ -140,7 +140,7 @@ export const translations: Record<Locale, UIStrings> = {
     },
     about: {
       eyebrow: '01 · TENTANG SAYA',
-      title: 'Mengenal Balya Malkan Lebih Dekat',
+      title: 'The Person Behind the Code',
       certsLabel: 'Sertifikat',
       projectsLabel: 'Proyek Karya',
     },
@@ -254,7 +254,7 @@ export const translations: Record<Locale, UIStrings> = {
     },
     about: {
       eyebrow: '01 · ABOUT ME',
-      title: 'Getting to Know Balya Malkan',
+      title: 'The Person Behind the Code',
       certsLabel: 'Certificates',
       projectsLabel: 'Portfolio Projects',
     },
