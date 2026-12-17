@@ -3,7 +3,8 @@ import type { Certificate } from '../types';
 /**
  * SUMBER DATA TUNGGAL SERTIFIKAT
  * ------------------------------
- * Urutan: CodeXcelleration, Sertifikat Industri, Skillva, Purwadhika, Dicoding 1-5, Ketua Basket, Anggota Perkap PMR.
+ * Urutan: CodeXcelleration, Sertifikat Industri, Skillva, BISA.AI, Purwadhika,
+ * Sertifikat Kompetensi Dicoding (C, Java OOP, Front-End Web, JavaScript, Web), Ketua Basket, Anggota Perkap PMR.
  */
 export const certificates: Certificate[] = [
   {
@@ -31,7 +32,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-skillva-sdlc',
-    title: 'Software Development Life Cycle',
+    title: 'Sertifikat Penyelesaian — Software Development Life Cycle',
     issuer: 'Skillva',
     level: 'Tersertifikasi',
     category: 'Software',
@@ -41,8 +42,18 @@ export const certificates: Certificate[] = [
     url: 'https://skillva.my.id/certificates/SKV-635BEB42C193',
   },
   {
+    id: 'cert-bisaai-cloud',
+    title: 'Sertifikat Penyelesaian — Cloud Computing',
+    issuer: 'BISA.AI Academy',
+    level: 'Cloud',
+    category: 'Software',
+    issuedAt: '17 Desember 2026',
+    credentialId: '2026/413/79739',
+    image: '/images/certs/sertifikat-bisaai-cloud.jpg',
+  },
+  {
     id: 'cert-purwadhika-fs',
-    title: 'Full Stack Software Development',
+    title: 'Certificate of Completion — Full Stack Software Development',
     issuer: 'Purwadhika',
     level: 'Tersertifikasi',
     category: 'Software',
@@ -53,9 +64,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-c',
-    title: 'Pemrograman Bahasa C',
+    title: 'Sertifikat Kompetensi — Pemrograman Bahasa C',
     issuer: 'Dicoding Indonesia',
-    level: 'Bahasa C',
+    level: 'Kompeten · C',
     category: 'Software',
     issuedAt: '16 Desember 2026',
     expiresAt: '16 Desember 2029',
@@ -65,9 +76,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-java',
-    title: 'Pemrograman Java',
+    title: 'Sertifikat Kompetensi — Pemrograman Java (OOP)',
     issuer: 'Dicoding Indonesia',
-    level: 'Java',
+    level: 'Kompeten · Java',
     category: 'Software',
     issuedAt: '16 Desember 2026',
     expiresAt: '16 Desember 2029',
@@ -77,7 +88,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-frontend',
-    title: 'Pengembangan Front-End Web',
+    title: 'Sertifikat Kompetensi — Pengembangan Front-End Web',
     issuer: 'Dicoding Indonesia',
     level: 'Front-End',
     category: 'Web',
@@ -89,7 +100,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-js',
-    title: 'Pemrograman JavaScript',
+    title: 'Sertifikat Kompetensi — Pemrograman JavaScript',
     issuer: 'Dicoding Indonesia',
     level: 'JavaScript',
     category: 'Web',
@@ -101,9 +112,9 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'cert-dicoding-web',
-    title: 'Pemrograman Web',
+    title: 'Sertifikat Kompetensi — Pemrograman Web',
     issuer: 'Dicoding Indonesia',
-    level: 'Web',
+    level: 'Web Dev',
     category: 'Web',
     issuedAt: '31 Agustus 2026',
     expiresAt: '31 Agustus 2029',
@@ -115,6 +126,7 @@ export const certificates: Certificate[] = [
     id: 'cert-basket-ketua',
     title: 'Sertifikat Ketua Ekstrakurikuler Basket (Basketball Smecone SMKN 1 Purwokerto, 2025/2026)',
     issuer: 'SMK Negeri 1 Purwokerto',
+    level: 'Ketua',
     category: 'Organisasi',
     issuedAt: '07 September 2026',
     credentialId: '400.3.8/0972-011/2026',
@@ -124,6 +136,7 @@ export const certificates: Certificate[] = [
     id: 'cert-pmr-perkap',
     title: 'Sertifikat Anggota Perkap PMR Wira SMKN 1 Purwokerto (2025/2026)',
     issuer: 'SMK Negeri 1 Purwokerto',
+    level: 'Perkap',
     category: 'Organisasi',
     issuedAt: '07 September 2026',
     credentialId: '400.3.8/0972-007/2026',

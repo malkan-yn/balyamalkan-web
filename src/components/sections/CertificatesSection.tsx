@@ -27,10 +27,12 @@ interface CertificatesSectionProps {
 
 function CertificateCard({
   cert,
+  compact = false,
   onGuardClick,
   onPreview,
 }: {
   cert: Certificate;
+  compact?: boolean;
   onGuardClick?: () => boolean;
   onPreview: (cert: Certificate) => void;
 }) {
@@ -39,7 +41,9 @@ function CertificateCard({
   return (
     <TiltCard
       cursorMode="view"
-      className="glass-panel glass-card-hover group relative h-full rounded-3xl p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5"
+      className={`glass-panel glass-card-hover group relative h-full rounded-3xl ${
+        compact ? 'p-3.5' : 'p-4'
+      } flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5`}
     >
       {/* Top metallic glow hairline */}
       <div
@@ -58,7 +62,11 @@ function CertificateCard({
         aria-label={`Buka pratinjau sertifikat ${cert.title} dari ${cert.issuer}`}
         className="text-left w-full focus:outline-none group/btn"
       >
-        <div className="relative overflow-hidden rounded-2xl aspect-[7/5] mb-4 border border-white/12 bg-[#161616]">
+        <div
+          className={`relative overflow-hidden rounded-2xl aspect-[7/5] ${
+            compact ? 'mb-3' : 'mb-4'
+          } border border-white/12 bg-[#161616]`}
+        >
           {!cert.image || imgError ? (
             <div className="h-full w-full bg-gradient-to-br from-[#0A0A0A] via-[#1A0E09] to-[#FF5A1F]/35 p-4 flex flex-col justify-between text-left">
               <div className="flex items-center justify-between gap-2 pt-7">
@@ -96,48 +104,52 @@ function CertificateCard({
             className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0A0A0A]/75 to-transparent"
           />
 
-          <div className="absolute top-3 left-3 flex items-center gap-2">
-            <span className="rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white">
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-2">
+            <span className="rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white">
               {cert.category}
             </span>
           </div>
 
           {cert.level && (
-            <div className="absolute top-3 right-3">
-              <span className="rounded-full bg-[#FF5A1F] px-3 py-1 font-sans text-[10px] font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-sm">
+            <div className="absolute top-2.5 right-2.5">
+              <span className="rounded-full bg-[#FF5A1F] px-2.5 py-1 font-sans text-[10px] font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-sm">
                 {cert.level}
               </span>
             </div>
           )}
 
           {/* Hover Preview Pill */}
-          <div className="pointer-events-none absolute bottom-3 right-3 opacity-90 sm:opacity-0 sm:translate-y-1.5 transition-all duration-250 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/70 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
+          <div className="pointer-events-none absolute bottom-2.5 right-2.5 opacity-90 sm:opacity-0 sm:translate-y-1.5 transition-all duration-250 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-md border border-[#FF5A1F]/70 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
               <Expand className="h-3 w-3 text-[#FF5A1F]" />
-              <span>Buka Pratinjau</span>
+              <span>Pratinjau</span>
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 font-sans text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F] mb-2">
+        <div className="flex items-center justify-between gap-2 font-sans text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F] mb-1.5">
           <span className="inline-flex items-center gap-1.5 truncate">
             <Award className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{cert.issuer}</span>
           </span>
           {cert.credentialId && (
-            <span className="font-mono text-[10px] font-medium text-[#A1A1A1] truncate max-w-[130px]">
+            <span className="font-mono text-[10px] font-medium text-[#A1A1A1] truncate max-w-[115px]">
               #{cert.credentialId}
             </span>
           )}
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 min-h-[2.75rem] mb-3 group-hover:text-[#FF5A1F] transition-colors">
+        <h3
+          className={`${
+            compact ? 'text-sm sm:text-base min-h-[2.5rem]' : 'text-base sm:text-lg min-h-[2.75rem]'
+          } font-bold text-white leading-snug line-clamp-2 mb-3 group-hover:text-[#FF5A1F] transition-colors`}
+        >
           {cert.title}
         </h3>
       </button>
 
       {/* Footer Actions */}
-      <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs text-[#A1A1A1]">
+      <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-[11px] text-[#A1A1A1]">
         <span className="inline-flex items-center gap-1.5 truncate">
           <Calendar className="h-3.5 w-3.5 text-[#FF5A1F] shrink-0" />
           <span className="truncate">{cert.issuedAt}</span>
@@ -154,7 +166,7 @@ function CertificateCard({
               }
             }}
             aria-label={`Verifikasi sertifikat ${cert.title} di tab baru`}
-            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/50 bg-[#FF5A1F]/12 px-3 py-1 font-sans text-[11px] font-bold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#FF5A1F]/50 bg-[#FF5A1F]/12 px-2.5 py-1 font-sans text-[11px] font-bold text-[#FF5A1F] shrink-0 transition-colors hover:bg-[#FF5A1F] hover:text-[#0A0A0A]"
           >
             <span>Verifikasi</span>
             <ExternalLink className="h-3 w-3" />
@@ -167,7 +179,7 @@ function CertificateCard({
               onPreview(cert);
             }}
             aria-label={`Lihat sertifikat ${cert.title}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-1 font-sans text-[11px] font-bold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+            className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2.5 py-1 font-sans text-[11px] font-bold text-white shrink-0 transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
           >
             <span>Lihat</span>
             <Expand className="h-3 w-3" />
@@ -178,16 +190,32 @@ function CertificateCard({
   );
 }
 
-export function CertificatesSection({ strings }: CertificatesSectionProps) {
-  const reducedMotion = useReducedMotion();
-  // Default langsung animasi runway carousel tanpa harus diklik
-  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [modalIndex, setModalIndex] = useState<number | null>(null);
+interface MarqueeRowProps {
+  items: Certificate[];
+  direction: 1 | -1;
+  speed: number;
+  paused: boolean;
+  reducedMotion: boolean;
+  compact: boolean;
+  onPauseChange: (paused: boolean) => void;
+  onPreview: (cert: Certificate) => void;
+  trackRefExternal?: React.RefObject<HTMLDivElement | null>;
+}
 
-  const trackRef = useRef<HTMLDivElement>(null);
+function CertificateMarqueeRow({
+  items,
+  direction,
+  speed,
+  paused,
+  reducedMotion,
+  compact,
+  onPauseChange,
+  onPreview,
+  trackRefExternal,
+}: MarqueeRowProps) {
+  const internalRef = useRef<HTMLDivElement>(null);
+  const trackRef = trackRefExternal ?? internalRef;
+  const [isDragging, setIsDragging] = useState(false);
   const dragState = useRef({
     active: false,
     startX: 0,
@@ -195,27 +223,22 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
     moved: false,
   });
 
-  const categories = useMemo(
-    () => Array.from(new Set(certificates.map((c) => c.category).filter(Boolean))),
-    []
-  );
+  const repeated = useMemo(() => [...items, ...items, ...items], [items]);
 
-  const filteredCertificates = useMemo(() => {
-    if (selectedCategory === 'ALL') return certificates;
-    return certificates.filter((c) => c.category === selectedCategory);
-  }, [selectedCategory]);
-
-  const canMarqueeScroll = viewMode === 'marquee' && filteredCertificates.length >= 3;
-
-  const marqueeItems = useMemo(() => {
-    if (!canMarqueeScroll) return filteredCertificates;
-    return [...filteredCertificates, ...filteredCertificates];
-  }, [filteredCertificates, canMarqueeScroll]);
-
+  // Set initial scroll offset so reverse row has seamless room to glide leftwards visually
   useEffect(() => {
-    if (!canMarqueeScroll || reducedMotion || isPaused || isDragging) return;
     const container = trackRef.current;
     if (!container) return;
+    const third = container.scrollWidth / 3;
+    if (third > 0 && container.scrollLeft === 0) {
+      container.scrollLeft = third;
+    }
+  }, [items.length, trackRef]);
+
+  useEffect(() => {
+    if (reducedMotion || paused || isDragging) return;
+    const container = trackRef.current;
+    if (!container || items.length < 2) return;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -224,11 +247,13 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
       const dt = Math.min(48, now - lastTime);
       lastTime = now;
 
-      const halfWidth = container.scrollWidth / 2;
-      if (halfWidth > container.clientWidth * 0.5) {
-        container.scrollLeft += (dt / 1000) * 46;
-        if (container.scrollLeft >= halfWidth) {
-          container.scrollLeft -= halfWidth;
+      const thirdWidth = container.scrollWidth / 3;
+      if (thirdWidth > 0) {
+        container.scrollLeft += direction * (dt / 1000) * speed;
+        if (direction > 0 && container.scrollLeft >= thirdWidth * 2) {
+          container.scrollLeft -= thirdWidth;
+        } else if (direction < 0 && container.scrollLeft <= thirdWidth * 0.4) {
+          container.scrollLeft += thirdWidth;
         }
       }
       rafId = requestAnimationFrame(step);
@@ -236,7 +261,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [canMarqueeScroll, reducedMotion, isPaused, isDragging]);
+  }, [direction, speed, reducedMotion, paused, isDragging, items.length, trackRef]);
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -271,6 +296,75 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
 
   const wasDragged = () => dragState.current.moved;
 
+  return (
+    <div
+      ref={trackRef}
+      data-cursor="drag"
+      onMouseEnter={() => onPauseChange(true)}
+      onMouseLeave={() => {
+        onPauseChange(false);
+        handlePointerEnd();
+      }}
+      onFocusCapture={() => onPauseChange(true)}
+      onBlurCapture={() => onPauseChange(false)}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      className={`relative flex gap-4 sm:gap-5 overflow-x-auto py-2 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] ${
+        isDragging ? 'cursor-grabbing' : 'cursor-grab'
+      }`}
+    >
+      {repeated.map((cert, index) => (
+        <div
+          key={`${cert.id}-r-${index}`}
+          className="w-[270px] sm:w-[325px] shrink-0"
+        >
+          <CertificateCard
+            cert={cert}
+            compact={compact}
+            onGuardClick={wasDragged}
+            onPreview={onPreview}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CertificatesSection({ strings }: CertificatesSectionProps) {
+  const reducedMotion = useReducedMotion();
+  const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [isPaused, setIsPaused] = useState(false);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
+
+  const rowOneRef = useRef<HTMLDivElement>(null);
+  const rowTwoRef = useRef<HTMLDivElement>(null);
+
+  const categories = useMemo(
+    () => Array.from(new Set(certificates.map((c) => c.category).filter(Boolean))),
+    []
+  );
+
+  const filteredCertificates = useMemo(() => {
+    if (selectedCategory === 'ALL') return certificates;
+    return certificates.filter((c) => c.category === selectedCategory);
+  }, [selectedCategory]);
+
+  // Show dual opposing rows when 6+ items match (e.g. "Semua" 12 items -> 6 + 6, "Software" 6 items -> 3 + 3),
+  // single marquee row when 3-5 items, and clean grid when < 3 items.
+  const useDualRow = viewMode === 'marquee' && filteredCertificates.length >= 6;
+  const useSingleRow =
+    viewMode === 'marquee' &&
+    filteredCertificates.length >= 3 &&
+    filteredCertificates.length < 6;
+
+  const [rowOneItems, rowTwoItems] = useMemo(() => {
+    const mid = Math.ceil(filteredCertificates.length / 2);
+    return [filteredCertificates.slice(0, mid), filteredCertificates.slice(mid)];
+  }, [filteredCertificates]);
+
   const handleOpenModal = (cert: Certificate) => {
     const idx = certificates.findIndex((item) => item.id === cert.id);
     if (idx >= 0) {
@@ -279,7 +373,8 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
   };
 
   const nudge = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
+    rowOneRef.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    rowTwoRef.current?.scrollBy({ left: -dir * 340, behavior: 'smooth' });
   };
 
   return (
@@ -347,7 +442,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
         </div>
 
         {/* Category Filter + Carousel Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori sertifikat">
             <button
               type="button"
@@ -384,7 +479,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
             })}
           </div>
 
-          {canMarqueeScroll && (
+          {(useDualRow || useSingleRow) && (
             <div className="flex items-center gap-2.5">
               <span className="hidden sm:inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-wider text-[#A1A1A1]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F] animate-pulse" />
@@ -410,49 +505,67 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
           )}
         </div>
 
-        {/* Luxury Auto-Gliding Showcase Runway vs Grid */}
-        {canMarqueeScroll ? (
+        {/* Dual-Row Opposing Runway vs Single Runway vs Grid */}
+        {useDualRow ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
+            viewport={{ once: true, amount: 0.04 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="relative space-y-4"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-4 top-1/2 -translate-y-1/2 h-56 rounded-full bg-[#FF5A1F]/10 blur-[110px]"
+            />
+
+            <CertificateMarqueeRow
+              trackRefExternal={rowOneRef}
+              items={rowOneItems}
+              direction={1}
+              speed={42}
+              paused={isPaused}
+              reducedMotion={reducedMotion}
+              compact
+              onPauseChange={setIsPaused}
+              onPreview={handleOpenModal}
+            />
+
+            <CertificateMarqueeRow
+              trackRefExternal={rowTwoRef}
+              items={rowTwoItems}
+              direction={-1}
+              speed={36}
+              paused={isPaused}
+              reducedMotion={reducedMotion}
+              compact
+              onPauseChange={setIsPaused}
+              onPreview={handleOpenModal}
+            />
+          </motion.div>
+        ) : useSingleRow ? (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.04 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            {/* Ambient subtle glow underneath runway */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-4 top-1/2 -translate-y-1/2 h-40 rounded-full bg-[#FF5A1F]/10 blur-[90px]"
             />
-
-            <div
-              ref={trackRef}
-              data-cursor="drag"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => {
-                setIsPaused(false);
-                handlePointerEnd();
-              }}
-              onFocusCapture={() => setIsPaused(true)}
-              onBlurCapture={() => setIsPaused(false)}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerEnd}
-              onPointerCancel={handlePointerEnd}
-              className={`relative flex gap-6 overflow-x-auto py-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] ${
-                isDragging ? 'cursor-grabbing' : 'cursor-grab'
-              }`}
-            >
-              {marqueeItems.map((cert, index) => (
-                <div key={`${cert.id}-${index}`} className="w-[300px] sm:w-[360px] shrink-0">
-                  <CertificateCard
-                    cert={cert}
-                    onGuardClick={wasDragged}
-                    onPreview={handleOpenModal}
-                  />
-                </div>
-              ))}
-            </div>
+            <CertificateMarqueeRow
+              trackRefExternal={rowOneRef}
+              items={filteredCertificates}
+              direction={1}
+              speed={44}
+              paused={isPaused}
+              reducedMotion={reducedMotion}
+              compact={false}
+              onPauseChange={setIsPaused}
+              onPreview={handleOpenModal}
+            />
           </motion.div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -461,7 +574,7 @@ export function CertificatesSection({ strings }: CertificatesSectionProps) {
                 key={cert.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: true, amount: 0.04 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
               >
                 <CertificateCard
