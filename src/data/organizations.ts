@@ -106,7 +106,7 @@ export const experiences: ExperienceBlock[] = [
     summary:
       'Menaklukkan jalur pendakian hingga Puncak Gunung Sindoro (3.153 MDPL) via Watu Lunyu - Kapencar serta perjalanan gunung lainnya. Aktivitas ini menuntut perencanaan logistik, manajemen energi, dan kekompakan tim.',
     highlights: [
-      'Berhasil mencapai Puncak Sindoro 3.153 MDPL via Watu Lunyu - Kapencar.',
+      'Mencapai Puncak Sindoro 3.153 MDPL via Watu Lunyu - Kapencar.',
       'Menyusun manajemen perlengkapan, logistik, dan ritme perjalanan kelompok.',
       'Melatih ketenangan mental dan ketahanan fisik di cuaca serta medan ekstrem.',
     ],

@@ -7,7 +7,6 @@ import { profile } from '../../data/profile';
 import type { UIStrings } from '../../i18n/translations';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { MagneticButton } from '../ui/MagneticButton';
-import { SplitText } from '../ui/SplitText';
 import { RingsMark, StarSpark } from '../ui/RingsMark';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -163,9 +162,36 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
           >
             <h1 className="font-editorial text-[12.5vw] sm:text-[9.5vw] lg:text-[7.6rem] leading-[0.88] tracking-[-0.03em] uppercase">
               <span className="sr-only">Balya Malkan - </span>
-              <span className="block text-white">
-                <SplitText text="SOFTWARE" mode="char" immediate={ready} delay={0.05} />
+              <span aria-label="SOFTWARE" className="block text-white">
+                {reducedMotion ? (
+                  'SOFTWARE'
+                ) : (
+                  <span className="inline-flex justify-center">
+                    {Array.from('SOFTWARE').map((char, idx) => (
+                      <span key={idx} aria-hidden="true" className="inline-block overflow-hidden">
+                        <motion.span
+                          initial={{ y: '112%', opacity: 0, filter: 'blur(8px)' }}
+                          animate={
+                            ready
+                              ? { y: '0%', opacity: 1, filter: 'blur(0px)' }
+                              : { y: '112%', opacity: 0, filter: 'blur(8px)' }
+                          }
+                          transition={{
+                            duration: 0.65,
+                            delay: 0.06 + idx * 0.045,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          style={{ animationDelay: `${idx * 140}ms` }}
+                          className="inline-block hero-software-char"
+                        >
+                          {char}
+                        </motion.span>
+                      </span>
+                    ))}
+                  </span>
+                )}
               </span>
+
               <motion.span
                 initial={
                   reducedMotion
@@ -178,14 +204,33 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
                     : { clipPath: 'inset(0 100% 0 0)', opacity: 0.25 }
                 }
                 transition={{
-                  duration: 0.85,
-                  delay: 0.28,
+                  duration: 0.9,
+                  delay: 0.26,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="block mt-1 sm:mt-2"
               >
-                <span className="text-[#FF5A1F]">&amp;</span>{' '}
-                <span className="text-stroke-white">GAME DEV</span>
+                <motion.span
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          textShadow: [
+                            '0 0 0px rgba(255,90,31,0)',
+                            '0 0 26px rgba(255,90,31,0.75)',
+                            '0 0 0px rgba(255,90,31,0)',
+                          ],
+                          scale: [1, 1.04, 1],
+                        }
+                  }
+                  transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-block text-[#FF5A1F]"
+                >
+                  &amp;
+                </motion.span>{' '}
+                <span className={reducedMotion ? 'text-stroke-white' : 'hero-gamedev-stroke'}>
+                  GAME DEV
+                </span>
               </motion.span>
             </h1>
           </div>

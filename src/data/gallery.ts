@@ -5,6 +5,17 @@ import type { GalleryItem } from '../types';
  * Seluruh foto berasal dari unggahan asli di folder public/images/.
  */
 export const galleryItems: GalleryItem[] = [
+  // Foto Kelulusan di Posisi Paling Atas
+  {
+    id: 'gal-prestasi-smp',
+    org: 'prestasi',
+    label: 'Kelulusan SMP',
+    src: '/images/prestasi/smpn7-kelulusan.jpg',
+    caption: 'Momen pelepasan dan kelulusan siswa SMP Negeri 7 Purwokerto sebelum melanjutkan ke SMKN 1 Purwokerto',
+    date: 'SMPN 7 Purwokerto',
+    featured: true,
+  },
+
   // GENAKSI & Organisasi
   {
     id: 'gal-genaksi-1',
@@ -22,7 +33,7 @@ export const galleryItems: GalleryItem[] = [
     src: '/images/organisasi/genaksi/genaksi-huddle.jpg',
     caption: 'Momen solidaritas dan kekompakan lintas ekstrakurikuler dalam kegiatan GENAKSI',
     date: 'Periode 2025/2026',
-    featured: true,
+    featured: false,
   },
   {
     id: 'gal-genaksi-3',
@@ -49,9 +60,18 @@ export const galleryItems: GalleryItem[] = [
     org: 'pendakian',
     label: 'Pendakian',
     src: '/images/pendakian/sindoro-puncak.jpg',
-    caption: 'Berhasil mencapai Puncak Gunung Sindoro 3.153 MDPL Via Watu Lunyu - Kapencar',
+    caption: 'Puncak Gunung Sindoro 3.153 MDPL Via Watu Lunyu - Kapencar',
     date: 'Ekspedisi Sindoro',
     featured: true,
+  },
+  {
+    id: 'gal-hike-3',
+    org: 'pendakian',
+    label: 'Gunung Prau',
+    src: '/images/pendakian/gunung-ridge.jpg',
+    caption: 'Menyusuri pemandangan bukit Gunung Prau bersama rekan pendakian di pagi hari',
+    date: 'Gunung Prau',
+    featured: false,
   },
   {
     id: 'gal-hike-4',
@@ -68,15 +88,6 @@ export const galleryItems: GalleryItem[] = [
     label: 'Pendakian',
     src: '/images/profile/balya-mountain-deck.jpg',
     caption: 'Menikmati panorama pegunungan dan gunung api di kejauhan saat perjalanan mendaki',
-    date: 'Pendakian Gunung',
-    featured: false,
-  },
-  {
-    id: 'gal-hike-3',
-    org: 'pendakian',
-    label: 'Pendakian',
-    src: '/images/pendakian/gunung-ridge.jpg',
-    caption: 'Menyusuri punggungan bukit bersama rekan pendakian di pagi hari',
     date: 'Pendakian Gunung',
     featured: false,
   },
@@ -166,23 +177,14 @@ export const galleryItems: GalleryItem[] = [
     featured: true,
   },
 
-  // Prestasi & Momen
+  // Prestasi & Kejuaraan
   {
     id: 'gal-prestasi-handball',
     org: 'prestasi',
-    label: 'Handball',
+    label: 'Handball · Kartini',
     src: '/images/prestasi/handball-trophies.jpg',
-    caption: 'Dua trofi kejuaraan olahraga cabang Handball bersama tim',
-    date: 'Prestasi Olahraga',
-    featured: false,
-  },
-  {
-    id: 'gal-prestasi-smp',
-    org: 'prestasi',
-    label: 'Kelulusan SMP',
-    src: '/images/prestasi/smpn7-kelulusan.jpg',
-    caption: 'Momen pelepasan dan kelulusan siswa SMP Negeri 7 Purwokerto sebelum melanjutkan ke SMKN 1 Purwokerto',
-    date: 'SMPN 7 Purwokerto',
+    caption: 'Meraih dua trofi kejuaraan cabang olahraga Handball pada Event Kartini Purwokerto bersama tim',
+    date: 'Event Kartini Purwokerto',
     featured: false,
   },
 ];

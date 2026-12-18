@@ -37,6 +37,8 @@ export function TiltCard({
     setSpot((prev) => ({ ...prev, active: false }));
   };
 
+  const isActiveTilt = !reducedMotion && spot.active;
+
   return (
     <div
       ref={cardRef}
@@ -46,7 +48,7 @@ export function TiltCard({
       style={{
         transform: reducedMotion ? undefined : transform,
         transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-        willChange: reducedMotion ? undefined : 'transform',
+        willChange: isActiveTilt ? 'transform' : undefined,
       }}
       className={`relative overflow-hidden ${className}`}
     >

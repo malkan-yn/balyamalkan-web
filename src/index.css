@@ -81,6 +81,57 @@ body {
   animation: shimmerGradientText 5s ease-in-out infinite;
 }
 
+@keyframes heroCharSheen {
+  0%,
+  70%,
+  100% {
+    color: #ffffff;
+    text-shadow: 0 0 0 rgba(255, 90, 31, 0);
+    transform: translateY(0);
+  }
+  82% {
+    color: #ffd5c2;
+    text-shadow: 0 0 26px rgba(255, 90, 31, 0.45), 0 0 10px rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes heroStrokeBreath {
+  0%,
+  100% {
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.48);
+    filter: drop-shadow(0 0 0 rgba(255, 90, 31, 0));
+  }
+  50% {
+    -webkit-text-stroke-color: rgba(255, 130, 75, 0.85);
+    filter: drop-shadow(0 0 22px rgba(255, 90, 31, 0.35));
+  }
+}
+
+.hero-software-char {
+  animation: heroCharSheen 4.8s ease-in-out infinite;
+}
+
+.hero-gamedev-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.5);
+  animation: heroStrokeBreath 4.2s ease-in-out infinite;
+}
+
+/* Lighter marquee card surface to keep mobile GPU compositing fast */
+.cert-marquee-card {
+  background: linear-gradient(155deg, rgba(24, 24, 28, 0.92) 0%, rgba(12, 12, 14, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+  .cert-marquee-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
 /* Dark premium glassmorphism surfaces */
 .glass-panel {
   background: linear-gradient(

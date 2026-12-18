@@ -28,11 +28,13 @@ interface CertificatesSectionProps {
 function CertificateCard({
   cert,
   compact = false,
+  inMarquee = false,
   onGuardClick,
   onPreview,
 }: {
   cert: Certificate;
   compact?: boolean;
+  inMarquee?: boolean;
   onGuardClick?: () => boolean;
   onPreview: (cert: Certificate) => void;
 }) {
@@ -41,7 +43,9 @@ function CertificateCard({
   return (
     <TiltCard
       cursorMode="view"
-      className={`glass-panel glass-card-hover group relative h-full rounded-3xl ${
+      className={`${
+        inMarquee ? 'cert-marquee-card' : 'glass-panel'
+      } glass-card-hover group relative h-full rounded-3xl ${
         compact ? 'p-3.5' : 'p-4'
       } flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5`}
     >
@@ -91,10 +95,10 @@ function CertificateCard({
               src={cert.image}
               alt={`Sertifikat ${cert.title} dari ${cert.issuer}`}
               loading="eager"
-              decoding="async"
+              decoding="sync"
               draggable={false}
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}
 
@@ -223,17 +227,17 @@ function CertificateMarqueeRow({
     moved: false,
   });
 
-  const repeated = useMemo(() => [...items, ...items, ...items], [items]);
+  const repeated = useMemo(() => [...items, ...items], [items]);
 
-  // Set initial scroll offset so reverse row has seamless room to glide leftwards visually
+  // Set initial scroll offset so reverse row has seamless room to glide rightwards visually
   useEffect(() => {
     const container = trackRef.current;
     if (!container) return;
-    const third = container.scrollWidth / 3;
-    if (third > 0 && container.scrollLeft === 0) {
-      container.scrollLeft = third;
+    const half = container.scrollWidth / 2;
+    if (half > 0 && direction < 0 && container.scrollLeft === 0) {
+      container.scrollLeft = half * 0.5;
     }
-  }, [items.length, trackRef]);
+  }, [items.length, direction, trackRef]);
 
   useEffect(() => {
     if (reducedMotion || paused || isDragging) return;
@@ -247,13 +251,13 @@ function CertificateMarqueeRow({
       const dt = Math.min(48, now - lastTime);
       lastTime = now;
 
-      const thirdWidth = container.scrollWidth / 3;
-      if (thirdWidth > 0) {
+      const halfWidth = container.scrollWidth / 2;
+      if (halfWidth > 0) {
         container.scrollLeft += direction * (dt / 1000) * speed;
-        if (direction > 0 && container.scrollLeft >= thirdWidth * 2) {
-          container.scrollLeft -= thirdWidth;
-        } else if (direction < 0 && container.scrollLeft <= thirdWidth * 0.4) {
-          container.scrollLeft += thirdWidth;
+        if (direction > 0 && container.scrollLeft >= halfWidth) {
+          container.scrollLeft -= halfWidth;
+        } else if (direction < 0 && container.scrollLeft <= 2) {
+          container.scrollLeft += halfWidth;
         }
       }
       rafId = requestAnimationFrame(step);
@@ -323,6 +327,7 @@ function CertificateMarqueeRow({
           <CertificateCard
             cert={cert}
             compact={compact}
+            inMarquee
             onGuardClick={wasDragged}
             onPreview={onPreview}
           />
