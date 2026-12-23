@@ -4,22 +4,28 @@ export function EditorialBackground() {
       {/* Thin architectural grid */}
       <div className="editorial-grid absolute inset-0" />
 
-      {/* Subtle ambient orange orbs for glassmorphism depth on scroll */}
+      {/* GPU-lightweight radial gradients (no massive CSS blur() pass that crashes zoom compositing) */}
       <div
-        className="absolute -top-40 -right-32 h-[500px] w-[500px] rounded-full blur-[160px]"
-        style={{ background: 'rgba(255, 90, 31, 0.16)' }}
+        className="absolute -top-48 -right-40 h-[620px] w-[620px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 90, 31, 0.16) 0%, rgba(255, 90, 31, 0.05) 45%, transparent 72%)',
+        }}
       />
       <div
-        className="absolute top-[42%] left-[-12%] h-[420px] w-[420px] rounded-full blur-[170px]"
-        style={{ background: 'rgba(255, 90, 31, 0.11)' }}
+        className="absolute top-[38%] -left-44 h-[560px] w-[560px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 90, 31, 0.12) 0%, rgba(255, 90, 31, 0.03) 45%, transparent 72%)',
+        }}
       />
       <div
-        className="absolute -bottom-44 right-[10%] h-[460px] w-[460px] rounded-full blur-[160px]"
-        style={{ background: 'rgba(255, 107, 0, 0.14)' }}
+        className="absolute -bottom-52 right-[8%] h-[580px] w-[580px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 107, 0, 0.14) 0%, rgba(255, 107, 0, 0.04) 45%, transparent 72%)',
+        }}
       />
-
-      {/* Fine grain/noise texture */}
-      <div className="noise-overlay absolute inset-0" />
     </div>
   );
 }

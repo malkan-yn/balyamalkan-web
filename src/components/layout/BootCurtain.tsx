@@ -121,8 +121,11 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
             <motion.div
               animate={{ scale: [0.95, 1.1, 1], opacity: [0.24, 0.4, 0.28] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="h-[280px] w-[280px] sm:h-[360px] sm:w-[360px] rounded-full blur-[110px]"
-              style={{ background: 'rgba(255, 90, 31, 0.36)' }}
+              className="h-[360px] w-[360px] sm:h-[460px] sm:w-[460px] rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255, 90, 31, 0.36) 0%, rgba(255, 90, 31, 0.1) 45%, transparent 72%)',
+              }}
             />
           </div>
 

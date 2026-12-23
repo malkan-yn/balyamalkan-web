@@ -71,6 +71,7 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (reducedMotion || !sectionRef.current) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -118,7 +119,7 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
               transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            {/* Drifting / Breathing Orange Ambient Glow */}
+            {/* Drifting / Breathing Orange Ambient Glow (radial gradient avoids heavy filter blur during zoom) */}
             <motion.div
               animate={
                 reducedMotion
@@ -131,8 +132,11 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
                     }
               }
               transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-              className="h-[240px] w-[240px] sm:h-[360px] sm:w-[360px] rounded-full blur-[105px]"
-              style={{ background: 'rgba(255, 90, 31, 0.34)' }}
+              className="h-[340px] w-[340px] sm:h-[500px] sm:w-[500px] rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255, 90, 31, 0.34) 0%, rgba(255, 90, 31, 0.12) 45%, transparent 72%)',
+              }}
             />
 
             {/* Inner Orange Circle — Very Slow Rotation */}

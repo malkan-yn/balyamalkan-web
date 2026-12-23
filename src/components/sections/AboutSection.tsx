@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
-import { Award, Code2, Gamepad2, MapPin, Mountain, Sparkles, Users } from 'lucide-react';
+import { Award, Code2, Gamepad2, Infinity as InfinityIcon, MapPin, Mountain, Sparkles, Users } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { certificates } from '../../data/certificates';
 import { projects } from '../../data/projects';
@@ -19,6 +19,122 @@ const tabIcons: Record<string, typeof Code2> = {
   org: Users,
   hiking: Mountain,
 };
+
+function NeverStopLearning3DCard({ reducedMotion }: { reducedMotion: boolean }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, hovering: false });
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: -py * 18,
+      ry: px * 22,
+      hovering: true,
+    });
+  };
+
+  const handleLeave = () => setTilt({ rx: 0, ry: 0, hovering: false });
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{ perspective: '900px' }}
+      className="group relative"
+    >
+      <motion.div
+        animate={
+          reducedMotion || tilt.hovering
+            ? { rotateX: tilt.rx, rotateY: tilt.ry }
+            : {
+                rotateX: [3, -3, 3],
+                rotateY: [-6, 6, -6],
+              }
+        }
+        transition={
+          tilt.hovering
+            ? { type: 'spring', stiffness: 260, damping: 20 }
+            : { duration: 6, repeat: Infinity, ease: 'easeInOut' }
+        }
+        style={{ transformStyle: 'preserve-3d' }}
+        className="glass-panel glass-card-hover relative overflow-hidden rounded-2xl p-4 sm:p-5 h-full"
+      >
+        {/* Subtle 3D radial glow inside card */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255, 90, 31, 0.28) 0%, rgba(255, 90, 31, 0.06) 50%, transparent 72%)',
+          }}
+        />
+
+        {/* Depth layer 1: Icon + Live 3D Orbital Ring */}
+        <div
+          style={{ transform: 'translateZ(18px)', transformStyle: 'preserve-3d' }}
+          className="relative flex items-center justify-between gap-2 mb-2"
+        >
+          <div className="relative flex h-9 w-9 items-center justify-center">
+            {!reducedMotion && (
+              <motion.span
+                aria-hidden="true"
+                animate={{ rotateZ: 360 }}
+                transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+                style={{ transform: 'rotateX(64deg) rotateY(-18deg)' }}
+                className="absolute inset-0 rounded-full border border-[#FF5A1F]/70"
+              />
+            )}
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#FF5A1F]/45 bg-[#FF5A1F]/15 text-[#FF5A1F] shadow-[0_0_16px_rgba(255,90,31,0.3)]">
+              <InfinityIcon className="h-4 w-4" />
+            </span>
+          </div>
+
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF5A1F]">
+            3D &middot; MINDSET
+          </span>
+        </div>
+
+        {/* Depth layer 2: Elevated Infinity Badge */}
+        <div
+          style={{ transform: 'translateZ(30px)' }}
+          className="relative flex items-baseline gap-2"
+        >
+          <motion.span
+            animate={
+              reducedMotion
+                ? undefined
+                : {
+                    y: [0, -2, 0],
+                    textShadow: [
+                      '0 0 8px rgba(255,90,31,0.35)',
+                      '0 0 22px rgba(255,90,31,0.75)',
+                      '0 0 8px rgba(255,90,31,0.35)',
+                    ],
+                  }
+            }
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="font-editorial text-3xl sm:text-4xl text-[#FF5A1F] leading-none"
+          >
+            &infin;
+          </motion.span>
+          <span className="font-editorial text-sm sm:text-base text-white tracking-tight leading-tight">
+            &mdash; Never Stop
+          </span>
+        </div>
+
+        {/* Depth layer 3: Bottom Label */}
+        <p
+          style={{ transform: 'translateZ(14px)' }}
+          className="relative mt-1 text-xs font-semibold tracking-wide text-[#B5B5BC] group-hover:text-white transition-colors"
+        >
+          Learning
+        </p>
+      </motion.div>
+    </div>
+  );
+}
 
 export function AboutSection({ strings }: AboutSectionProps) {
   const reducedMotion = useReducedMotion();
@@ -47,27 +163,20 @@ export function AboutSection({ strings }: AboutSectionProps) {
           },
         ]
       : []),
-    {
-      id: 'orgs',
-      label: profile.extraStats[0]?.label ?? 'Organisasi Aktif',
-      value: profile.extraStats[0]?.value ?? 3,
-      suffix: profile.extraStats[0]?.suffix ?? '',
+    ...profile.extraStats.map((stat) => ({
+      id: stat.id,
+      label: stat.label,
+      value: stat.value,
+      suffix: stat.suffix ?? '',
       icon: Users,
-    },
-    {
-      id: 'mdpl',
-      label: profile.extraStats[1]?.label ?? 'Puncak Sindoro',
-      value: profile.extraStats[1]?.value ?? 3153,
-      suffix: profile.extraStats[1]?.suffix ?? ' MDPL',
-      icon: Mountain,
-    },
+    })),
   ];
 
   return (
     <section id="about" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Interactive Glass Portrait Card with Telemetry Chips */}
+          {/* Left: Interactive Glass Portrait Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -77,7 +186,11 @@ export function AboutSection({ strings }: AboutSectionProps) {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-[#FF5A1F]/12 blur-2xl"
+              className="pointer-events-none absolute -inset-4 rounded-[2.5rem]"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255, 90, 31, 0.16) 0%, transparent 70%)',
+              }}
             />
             <TiltCard
               cursorMode="view"
@@ -94,11 +207,11 @@ export function AboutSection({ strings }: AboutSectionProps) {
 
                 {/* Top Floating Glass Badges */}
                 <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/80 border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
                     <Sparkles className="h-3 w-3 text-[#FF5A1F]" />
                     <span>SMKN 1 PURWOKERTO</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/80 backdrop-blur-md border border-[#FF5A1F]/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FF5A1F]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A]/80 border border-[#FF5A1F]/40 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FF5A1F]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F] animate-pulse" />
                     <span>AKTIF</span>
                   </span>
@@ -185,7 +298,7 @@ export function AboutSection({ strings }: AboutSectionProps) {
             <div
               role="tablist"
               aria-label="Pilih topik tentang saya"
-              className="inline-flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-1.5"
+              className="inline-flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5"
             >
               {profile.aboutTabs.map((tab) => {
                 const active = tab.id === activeTab.id;
@@ -223,7 +336,11 @@ export function AboutSection({ strings }: AboutSectionProps) {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-[#FF5A1F]/12 blur-[65px]"
+                className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(255, 90, 31, 0.14) 0%, transparent 70%)',
+                }}
               />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -249,10 +366,10 @@ export function AboutSection({ strings }: AboutSectionProps) {
               </AnimatePresence>
             </div>
 
-            {/* Highlighted Glass Metric Cards */}
+            {/* Highlighted Glass Metric Cards + 3D Learning Card */}
             <div
               className={`grid grid-cols-1 ${
-                stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'
+                stats.length === 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'
               } gap-3.5`}
             >
               {stats.map((stat) => {
@@ -277,6 +394,8 @@ export function AboutSection({ strings }: AboutSectionProps) {
                   </div>
                 );
               })}
+
+              <NeverStopLearning3DCard reducedMotion={reducedMotion} />
             </div>
           </motion.div>
         </div>

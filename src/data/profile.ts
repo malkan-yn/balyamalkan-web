@@ -12,7 +12,7 @@ export const profile: ProfileData = {
   showProjects: false,
   heroRoleTitle: 'Software & Game Developer',
   heroSummary:
-    'Calon Software & Game Developer dari XII PPLG 1 SMKN 1 Purwokerto — berpengalaman sebagai programmer pameran gim sekolah, aktif di forum ketua ekskul GENAKSI, PMR Wira Unit, Basket Smecone, dan pendakian gunung.',
+    'Software & Game Developer dari XII PPLG 1 SMKN 1 Purwokerto — berpengalaman sebagai programmer pameran gim sekolah, aktif di forum ketua ekskul GENAKSI, PMR Wira Unit, Basket Smecone, dan pendakian gunung.',
   heroFacets: [
     {
       id: 'dev',
@@ -104,12 +104,6 @@ export const profile: ProfileData = {
       label: 'Organisasi Aktif',
       value: 3,
       suffix: '',
-    },
-    {
-      id: 'mdpl',
-      label: 'Puncak Sindoro',
-      value: 3153,
-      suffix: ' MDPL',
     },
   ],
 };
