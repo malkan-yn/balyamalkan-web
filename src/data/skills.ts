@@ -1,16 +1,24 @@
 import type { SkillItem } from '../types';
 
 /**
- * TODO: ganti daftar keahlian sesuai tech stack yang kamu kuasai saat ini.
+ * Daftar keahlian dan teknologi yang dikuasai Balya Malkan.
  */
 export const skills: SkillItem[] = [
+  {
+    id: 'skill-laravel-php',
+    name: 'Laravel & PHP',
+    group: 'Web',
+    tag: 'BACKEND & WEB APP',
+    description:
+      'Membangun aplikasi web terstruktur dengan MVC, Eloquent ORM, kontroler alur booking, dan manajemen autentikasi.',
+    featured: true,
+  },
   {
     id: 'skill-react-ts',
     name: 'React + TypeScript',
     group: 'Web',
     tag: 'FRONTEND CORE',
     description: 'Membangun antarmuka web modern yang cepat, modular, dan type-safe.',
-    featured: true,
   },
   {
     id: 'skill-tailwind',
@@ -20,33 +28,28 @@ export const skills: SkillItem[] = [
     description: 'Layout responsif, editorial typography, dan sistem komponen yang rapi.',
   },
   {
-    id: 'skill-backend',
-    name: 'Node.js / PHP & SQL (TODO)',
-    group: 'Web',
-    tag: 'BACKEND & DB',
-    description: 'Pengolahan data relasional dan integrasi REST API sederhana.',
-  },
-  {
-    id: 'skill-game-engine',
-    name: 'Unity / Godot Engine (TODO)',
+    id: 'skill-csharp-java',
+    name: 'C# (.NET) & Java Desktop',
     group: 'Game',
-    tag: 'GAME ENGINE',
-    description: 'Prototyping mekanik 2D/3D, kontrol pemain, dan desain level.',
+    tag: 'APPLICATION & GAME LOGIC',
+    description:
+      'Pengembangan aplikasi desktop (WinForms & Java Swing) serta penyusunan logika interaktif untuk gim pameran sekolah.',
     featured: true,
-  },
-  {
-    id: 'skill-scripting',
-    name: 'C# / GDScript (TODO)',
-    group: 'Game',
-    tag: 'GAME LOGIC',
-    description: 'Implementasi state machine, sistem skor, dan fisika dasar gim.',
   },
   {
     id: 'skill-motion',
     name: 'GSAP & Framer Motion',
     group: 'Web',
-    tag: 'MOTION',
-    description: 'Animasi scroll choreography, micro-interaction, dan transisi 60fps.',
+    tag: 'MOTION & 3D UI',
+    description: 'Animasi scroll choreography, micro-interaction, dan transisi 3D responsif.',
+  },
+  {
+    id: 'skill-mysql',
+    name: 'MySQL, SQL Server & phpMyAdmin',
+    group: 'Tools',
+    tag: 'DATABASE MANAGEMENT',
+    description:
+      'Perancangan skema relasional, relasi tabel, migrasi database, serta pengelolaan data melalui phpMyAdmin dan SQL query.',
   },
   {
     id: 'skill-git',
@@ -57,10 +60,10 @@ export const skills: SkillItem[] = [
   },
   {
     id: 'skill-figma',
-    name: 'Figma & UI Prototyping (TODO)',
+    name: 'UI Prototyping & Figma',
     group: 'Tools',
-    tag: 'DESIGN',
-    description: 'Wireframing cepat dan eksplorasi tata letak sebelum masuk ke kode.',
+    tag: 'DESIGN SYSTEM',
+    description: 'Perancangan antarmuka, alur pengguna, dan eksplorasi tata letak interaktif.',
   },
   {
     id: 'skill-leadership',

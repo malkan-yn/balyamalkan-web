@@ -8,8 +8,8 @@ export const profile: ProfileData = {
   majorClass: 'XII PPLG 1 (Pengembangan Perangkat Lunak dan Gim)',
   chipLabel: 'XII PPLG 1 • SMK Negeri 1 Purwokerto',
   location: 'Purwokerto, Jawa Tengah, Indonesia',
-  // Ubah ke `true` saat data proyek asli sudah siap ditampilkan
-  showProjects: false,
+  // Menampilkan section Selected Works / Projects
+  showProjects: true,
   heroRoleTitle: 'Software & Game Developer',
   heroSummary:
     'Software & Game Developer dari XII PPLG 1 SMKN 1 Purwokerto — berpengalaman sebagai programmer pameran gim sekolah, aktif di forum ketua ekskul GENAKSI, PMR Wira Unit, Basket Smecone, dan pendakian gunung.',

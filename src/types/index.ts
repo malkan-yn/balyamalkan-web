@@ -80,16 +80,29 @@ export interface SkillItem {
   featured?: boolean;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
   indexLabel: string;
   title: string;
-  category: 'Web App' | 'Game Dev' | 'Tools' | 'UI / Motion';
+  category: 'Web App' | 'Desktop App' | 'Institution App' | 'School & AI App';
+  contextBadge: string;
   year: string;
+  featured?: boolean;
   description: string;
+  goal: string;
+  features: string[];
+  roleContribution: string;
   techStack: string[];
   previewImage: string;
   previewAlt: string;
+  mockupLabel: string;
+  screenshots: ProjectScreenshot[];
   demoUrl?: string;
   repoUrl?: string;
 }

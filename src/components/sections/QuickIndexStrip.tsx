@@ -5,7 +5,7 @@ const quickItems = [
   { href: '#skills', code: '02', label: 'Tech Stack' },
   { href: '#certificates', code: '03', label: 'Sertifikat' },
   ...(profile.showProjects
-    ? [{ href: '#projects', code: '04', label: 'Pameran Game & Proyek' }]
+    ? [{ href: '#projects', code: '04', label: 'Selected Works & Projects' }]
     : []),
   {
     href: '#organizations',

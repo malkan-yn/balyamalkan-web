@@ -161,10 +161,10 @@ export const translations: Record<Locale, UIStrings> = {
       visitProfile: 'Profil Dicoding',
     },
     projects: {
-      eyebrow: '04 · PROYEK & PAMERAN GAME',
-      title: 'Karya & Eksperimen',
-      subtitle: 'Termasuk pengalaman sebagai programmer di pameran pembuatan gim sekolah serta proyek web & tools.',
-      liveDemo: 'Live Demo',
+      eyebrow: '04 · SELECTED WORKS',
+      title: 'Projects & Engineering Builds',
+      subtitle: 'Kumpulan sistem informasi, aplikasi web institusi PKL, platform sekolah berbasis AI, dan aplikasi desktop berbasis database.',
+      liveDemo: 'Lihat Detail',
       sourceCode: 'GitHub',
     },
     organizations: {
@@ -275,10 +275,10 @@ export const translations: Record<Locale, UIStrings> = {
       visitProfile: 'Dicoding Profile',
     },
     projects: {
-      eyebrow: '04 · PROJECTS & GAME EXPO',
-      title: 'Works & Experiments',
-      subtitle: 'Includes my experience as a programmer at the school game exhibition.',
-      liveDemo: 'Live Demo',
+      eyebrow: '04 · SELECTED WORKS',
+      title: 'Projects & Engineering Builds',
+      subtitle: 'Selected real systems built across desktop apps, institution PKL web reservations, and school health platforms.',
+      liveDemo: 'View Details',
       sourceCode: 'GitHub',
     },
     organizations: {
