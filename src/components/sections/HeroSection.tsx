@@ -302,9 +302,9 @@ export function HeroSection({ strings, ready = true }: HeroSectionProps) {
 
         {/* z-30: Name + Summary + CTAs */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-          transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          initial={reducedMotion ? false : { opacity: 1, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 1, y: 12 }}
+          transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-30 mt-2 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4 border-t border-white/10"
         >
           <div className="lg:col-span-7 space-y-2.5 text-center lg:text-left">

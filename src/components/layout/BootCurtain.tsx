@@ -27,8 +27,8 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
     let cancelled = false;
     let rafId = 0;
     const startedAt = performance.now();
-    const minDuration = 1050;
-    const hardTimeout = 1500;
+    const minDuration = 620;
+    const hardTimeout = 900;
     let assetsReady = false;
 
     const preloadHeroAsset = new Promise<void>((resolve) => {
@@ -65,13 +65,13 @@ export function BootCurtain({ strings, onStartReveal, onDone }: BootCurtainProps
       if (assetsReady && elapsed >= minDuration) {
         setProgress(100);
         completedRef.current = true;
+        onStartReveal?.();
         window.setTimeout(() => {
           if (!cancelled) {
-            onStartReveal?.();
             setVisible(false);
-            window.setTimeout(onDone, 620);
+            window.setTimeout(onDone, 520);
           }
-        }, 140);
+        }, 60);
         return;
       }
 
